@@ -3,144 +3,262 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استمارات طلب زواج — مبادرة تآلف</title>
+  <title>مبادرة تآلف للزواج الشرعي</title>
   <style>
     :root {
-      --bg: #f7f4f0;
+      --cream: #f8f4ed;
+      --cream-2: #efe7da;
+      --brown: #4b3526;
+      --brown-soft: #7a5c46;
+      --gold: #b88b4a;
+      --gold-dark: #946a30;
+      --pink: #ebd8d3;
       --card: #ffffff;
-      --ink: #241f1c;
-      --muted: #6b625c;
-      --accent: #7a4b3a;
-      --accent-soft: #f3eae6;
-      --border: #e5dcd5;
-      --ok: #1f6f4a;
+      --border: #e4d8c8;
+      --success: #246b45;
+      --success-bg: #eaf6ef;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      padding: 20px 14px 48px;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+      color: var(--brown);
+      line-height: 1.7;
+      min-height: 100vh;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    .card {
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    header.hero {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 8px 28px rgba(36, 31, 28, 0.06);
-      margin-bottom: 16px;
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(75, 53, 38, 0.08);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
     }
-    h1 { margin: 0 0 6px; font-size: 1.45rem; color: var(--accent); }
-    .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--pink), var(--gold), var(--pink));
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pink);
+      color: var(--brown);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid #dec3bc;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      color: var(--brown);
+      letter-spacing: -0.2px;
+    }
+
+    .subtitle {
+      margin: 0 auto 18px;
+      max-width: 560px;
+      color: var(--brown-soft);
+      font-size: 0.98rem;
+    }
+
     .tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 16px;
+      max-width: 460px;
+      margin: 0 auto;
     }
+
     .tab-btn {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #faf8f6;
-      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--cream);
+      color: var(--brown);
       font: inherit;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
+
     .tab-btn.active {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--brown), #634632);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--brown);
+      box-shadow: 0 6px 16px rgba(75, 53, 38, 0.18);
     }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 10px 28px rgba(75, 53, 38, 0.06);
+      margin-bottom: 16px;
+    }
+
     .section-title {
       margin: 22px 0 12px;
-      padding-bottom: 6px;
+      padding: 0 10px 6px 0;
+      border-right: 4px solid var(--gold);
       border-bottom: 1px solid var(--border);
       font-size: 1.05rem;
-      color: var(--accent);
       font-weight: 700;
+      color: var(--brown);
     }
+
+    .section-title:first-child { margin-top: 0; }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
+
     .full { grid-column: 1 / -1; }
+
     label {
       display: block;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--brown);
       margin-bottom: 5px;
     }
-    input, select, textarea {
+
+    input, select {
       width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
       font: inherit;
+      background: #fcfaf7;
+      color: var(--brown);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
       background: #fff;
-      color: var(--ink);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 139, 74, 0.18);
     }
+
     .pay-box {
-      background: var(--accent-soft);
-      border: 1px dashed var(--accent);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 16px;
-      font-size: 0.94rem;
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fdf8f2, var(--pink));
+      border: 1px dashed var(--gold-dark);
+      color: var(--brown);
+      font-size: 0.95rem;
     }
+
+    .pay-box code {
+      background: #fff;
+      padding: 2px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
     .btns {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 18px;
     }
+
     button.action {
       border: 0;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 18px;
       font: inherit;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: #ece5df; color: var(--ink); }
-    .preview {
-      white-space: pre-wrap;
-      background: #faf8f6;
+
+    button.action:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(148, 106, 48, 0.24);
+    }
+
+    .btn-secondary {
+      background: var(--cream-2);
+      color: var(--brown);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 0.95rem;
-      margin-top: 12px;
     }
+
     .status {
-      margin-top: 10px;
-      color: var(--ok);
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--success-bg);
+      color: var(--success);
       font-weight: 700;
       font-size: 0.92rem;
+      display: none;
     }
+
+    .status.show { display: block; }
+
+    .preview {
+      white-space: pre-wrap;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--brown);
+    }
+
     .hidden { display: none; }
+
     @media (max-width: 620px) {
       .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.4rem; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
+  <div class="container">
+    <header class="hero">
+      <div class="badge">تآلُف للزواج الشرعي</div>
       <h1>🤍 مبادرة تآلف للزواج الشرعي</h1>
-      <p class="sub">اختاري نوع الاستمارة، املئي البيانات بدقة، وبعدها ولّدي النص وانسخيه مع إرفاق سكرين التحويل.</p>
-
+      <p class="subtitle">اختاري نوع الاستمارة، املئي البيانات بدقة، وبعدها ولّدي النص وانسخيه مع إرفاق سكرين التحويل.</p>
       <div class="tabs" role="tablist">
         <button type="button" id="tabBride" class="tab-btn active" role="tab" aria-selected="true">استمارة عروس</button>
         <button type="button" id="tabGroom" class="tab-btn" role="tab" aria-selected="false">استمارة عريس</button>
       </div>
+    </header>
 
+    <section class="card">
       <!-- استمارة عروس -->
       <form id="brideForm">
         <div class="section-title">البيانات الأساسية (عروس)</div>
@@ -163,7 +281,7 @@
           </div>
           <div>
             <label for="b_weight">الوزن</label>
-            <input id="b_weight" placeholder="مثال: 62 كجم" required />
+            <input id="b_weight" required />
           </div>
           <div>
             <label for="b_skin">لون البشره</label>
@@ -435,12 +553,12 @@
       </form>
 
       <div id="status" class="status"></div>
-    </div>
+    </section>
 
-    <div class="card">
-      <strong>معاينة الاستمارة الجاهزة للنسخ:</strong>
+    <section class="card">
+      <div class="section-title">معاينة الاستمارة الجاهزة للنسخ</div>
       <div id="preview" class="preview">اختاري استمارة عروس أو عريس، املئي البيانات، واضغطي «توليد» ليظهر النص هنا.</div>
-    </div>
+    </section>
   </div>
 
   <script>
@@ -454,6 +572,11 @@
     let activeType = "bride";
     const v = (id) => document.getElementById(id).value.trim() || "—";
 
+    function showStatus(msg) {
+      statusEl.textContent = msg;
+      statusEl.classList.add("show");
+    }
+
     function switchTab(type) {
       activeType = type;
       const isBride = type === "bride";
@@ -463,7 +586,7 @@
       tabGroom.classList.toggle("active", !isBride);
       tabBride.setAttribute("aria-selected", isBride);
       tabGroom.setAttribute("aria-selected", !isBride);
-      statusEl.textContent = "";
+      statusEl.classList.remove("show");
     }
 
     tabBride.addEventListener("click", () => switchTab("bride"));
@@ -515,69 +638,4 @@
         `كود/${v("g_code")}`,
         `الاسم الثلاثي (للإدارة فقط): ${v("g_name")}`,
         "",
-        `السن: ${v("g_age")}`,
-        `الطول: ${v("g_height")}`,
-        `الوزن: ${v("g_weight")}`,
-        `لون البشره: ${v("g_skin")}`,
-        `الحاله الاجتماعيه: ${v("g_marital")}`,
-        `هل يوجد اطفال: ${v("g_children")}`,
-        "",
-        `المحافظة / السكن: ${v("g_residence")}`,
-        `المؤهل الدراسي: ${v("g_edu")}`,
-        "",
-        `الوظيفة: ${v("g_job")}`,
-        `عدد الإخوه ومؤهلاتهم: ${v("g_siblings")}`,
-        `مؤهل الوالدين: ${v("g_parents")}`,
-        "",
-        `هل ترغب فى إلانجاب: ${v("g_kids")}`,
-        `هل تعانى من اى امراض او اعاقات: ${v("g_health")}`,
-        "",
-        `موقف السكن,(مستقل،بيت عيله،ايجار،تمليك): ${v("g_housing")}`,
-        `التدخين: ${v("g_smoking")}`,
-        `مستوى التدين والمحافظه على الصلاه: ${v("g_deen")}`,
-        "",
-        `السن المطلوب للشريكة: ${v("g_wifeAge")}`,
-        `طبيعة الحجاب المطلوبة: ${v("g_hijab")}`,
-        `المؤهل المطلوب: ${v("g_wifeEdu")}`,
-        `المحافظات المطلوبه للعروس: ${v("g_wifeGovs")}`,
-        `هل تقبل بمطلقه او ارمله: ${v("g_divorcedWidowed")}`,
-        "أهم 3 شروط في شريكة الحياة:",
-        `1. ${v("g_c1")}`,
-        `2. ${v("g_c2")}`,
-        `3. ${v("g_c3")}`,
-        "",
-        `رقم الواتساب: ${v("g_whatsapp")}`
-      ].join("\n");
-    }
-
-    function getCurrentText() {
-      return activeType === "bride" ? buildBrideText() : buildGroomText();
-    }
-
-    brideForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      preview.textContent = buildBrideText();
-      statusEl.textContent = "تم توليد استمارة العروس بنجاح.";
-    });
-
-    groomForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      preview.textContent = buildGroomText();
-      statusEl.textContent = "تم توليد استمارة العريس بنجاح.";
-    });
-
-    document.querySelectorAll(".copy-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const text = getCurrentText();
-        preview.textContent = text;
-        try {
-          await navigator.clipboard.writeText(text);
-          statusEl.textContent = "تم نسخ الاستمارة إلى الحافظة.";
-        } catch {
-          statusEl.textContent = "ظللي النص في المعاينة وانسخيه يدويًا.";
-        }
-      });
-    });
-  </script>
-</body>
-</html>
+        `الس
