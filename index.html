@@ -3,552 +3,580 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مبادرة تآلُف للزواج الشرعي</title>
+  <title>استمارات طلب زواج — مبادرة تآلف</title>
   <style>
     :root {
-      --cream: #f8f4ed;
-      --cream-2: #efe7da;
-      --brown: #4b3526;
-      --brown-soft: #7a5c46;
-      --gold: #b88b4a;
-      --gold-dark: #946a30;
-      --pink: #ebd8d3;
+      --bg: #f7f4f0;
       --card: #ffffff;
-      --border: #e4d8c8;
-      --success: #246b45;
-      --success-bg: #eaf6ef;
-      --fb: #1877f2;
+      --ink: #241f1c;
+      --muted: #6b625c;
+      --accent: #7a4b3a;
+      --accent-soft: #f3eae6;
+      --border: #e5dcd5;
+      --ok: #1f6f4a;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
-      color: var(--brown);
-      line-height: 1.7;
-      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 20px 14px 48px;
     }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
-
-    header.hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 12px 32px rgba(75, 53, 38, 0.08);
-      margin-bottom: 20px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--pink);
-      color: var(--brown);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      color: var(--brown);
-    }
-
-    .subtitle {
-      margin: 0 auto 18px;
-      max-width: 560px;
-      color: var(--brown-soft);
-      font-size: 15px;
-    }
-
-    .fees-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .fee-card {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .fee-card strong {
-      display: block;
-      font-size: 18px;
-      color: var(--gold-dark);
-    }
-
-    .wallet-box {
-      margin-top: 14px;
-      background: #fdf9f2;
-      border: 1px dashed var(--gold);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .wallet-num {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      direction: ltr;
-      display: inline-block;
-    }
-
+    .wrap { max-width: 780px; margin: 0 auto; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 12px 32px rgba(75, 53, 38, 0.08);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 28px rgba(36, 31, 28, 0.06);
+      margin-bottom: 16px;
     }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .field {
+    h1 { margin: 0 0 6px; font-size: 1.45rem; color: var(--accent); }
+    .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .tabs {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      gap: 10px;
+      margin-top: 16px;
     }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--brown);
-    }
-
-    input, select, textarea {
-      width: 100%;
+    .tab-btn {
+      flex: 1;
       padding: 12px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: #fffdfb;
-      color: var(--brown);
-      font-size: 15px;
-      font-family: inherit;
-    }
-
-    textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
-
-    .upload-box {
-      border: 2px dashed var(--gold);
-      background: #fdfaf5;
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .preview-wrap {
-      margin-top: 12px;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .preview-wrap img {
-      max-width: 240px;
-      max-height: 240px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      object-fit: cover;
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 14px;
-      padding: 13px 18px;
-      font-size: 15px;
+      background: #faf8f6;
+      color: var(--ink);
+      font: inherit;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-
-    .btn:active { transform: scale(0.99); }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    .tab-btn.active {
+      background: var(--accent);
       color: #fff;
+      border-color: var(--accent);
+    }
+    .section-title {
+      margin: 22px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    input, select, textarea {
       width: 100%;
-    }
-
-    .btn-small {
-      padding: 8px 14px;
-      font-size: 13px;
-      background: var(--brown);
-      color: #fff;
-    }
-
-    .btn-fb {
-      background: var(--fb);
-      color: #fff;
-      width: 100%;
-    }
-
-    .btn-outline {
-      background: var(--cream);
-      color: var(--brown);
+      padding: 11px 12px;
       border: 1px solid var(--border);
-      width: 100%;
+      border-radius: 11px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
     }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(36, 24, 16, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--card);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-    }
-
-    .code-box {
-      background: var(--cream);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
+    .pay-box {
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent);
+      border-radius: 14px;
       padding: 14px;
-      text-align: center;
-      margin: 12px 0;
+      margin-top: 16px;
+      font-size: 0.94rem;
     }
-
-    .code-val {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--gold-dark);
-      letter-spacing: 1px;
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
     }
-
-    .msg-preview {
-      background: #faf7f2;
+    button.action {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #ece5df; color: var(--ink); }
+    .preview {
+      white-space: pre-wrap;
+      background: #faf8f6;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
-      font-size: 13.5px;
-      white-space: pre-line;
-      margin: 12px 0;
-    }
-
-    .notice-ok {
-      background: var(--success-bg);
-      color: var(--success);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding: 16px;
+      font-size: 0.95rem;
       margin-top: 12px;
     }
-
-    footer {
-      text-align: center;
-      margin-top: 24px;
-      color: var(--brown-soft);
-      font-size: 14px;
-    }
-
-    footer a {
-      color: var(--brown);
+    .status {
+      margin-top: 10px;
+      color: var(--ok);
       font-weight: 700;
+      font-size: 0.92rem;
     }
-
-    @media (max-width: 640px) {
-      .form-grid, .fees-grid { grid-template-columns: 1fr; }
+    .hidden { display: none; }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <div class="badge">مبادرة تآلُف للزواج الشرعي</div>
-      <h1>استمارة التسجيل والانضمام</h1>
-      <p class="subtitle">خطوات منظمة بسرية تامة وجدية؛ املأ البيانات، ارفع سكرين شوت التحويل، ثم انسخ الكود وأرسله في رسائل الصفحة.</p>
+  <div class="wrap">
+    <div class="card">
+      <h1>🤍 مبادرة تآلف للزواج الشرعي</h1>
+      <p class="sub">اختاري نوع الاستمارة، املئي البيانات بدقة، وبعدها ولّدي النص وانسخيه مع إرفاق سكرين التحويل.</p>
 
-      <div class="fees-grid">
-        <div class="fee-card">
-          <span>رسوم تسجيل الشباب</span>
-          <strong>100 جنيه مصري</strong>
-        </div>
-        <div class="fee-card">
-          <span>رسوم تسجيل الفتيات</span>
-          <strong>50 جنيه مصري</strong>
-        </div>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabBride" class="tab-btn active" role="tab" aria-selected="true">استمارة عروس</button>
+        <button type="button" id="tabGroom" class="tab-btn" role="tab" aria-selected="false">استمارة عريس</button>
       </div>
 
-      <div class="wallet-box">
-        <div>
-          <div style="font-size:13px;color:var(--brown-soft);">محفظة فودافون كاش الرسمية:</div>
-          <span class="wallet-num" id="walletNumber">01018743789</span>
+      <!-- استمارة عروس -->
+      <form id="brideForm">
+        <div class="section-title">البيانات الأساسية (عروس)</div>
+        <div class="grid">
+          <div>
+            <label for="b_govTag">#محافظة</label>
+            <input id="b_govTag" placeholder="مثال: الإسكندرية" required />
+          </div>
+          <div>
+            <label for="b_code">كود</label>
+            <input id="b_code" placeholder="يُترك للإدارة أو يُكتب الكود" />
+          </div>
+          <div>
+            <label for="b_age">السن</label>
+            <input id="b_age" type="number" min="18" max="80" required />
+          </div>
+          <div>
+            <label for="b_height">الطول</label>
+            <input id="b_height" placeholder="مثال: 165 سم" required />
+          </div>
+          <div>
+            <label for="b_weight">الوزن</label>
+            <input id="b_weight" placeholder="مثال: 62 كجم" required />
+          </div>
+          <div>
+            <label for="b_skin">لون البشره</label>
+            <input id="b_skin" required />
+          </div>
+          <div>
+            <label for="b_marital">الحالة الاجتماعيه</label>
+            <select id="b_marital" required>
+              <option value="">اختاري...</option>
+              <option>آنسة</option>
+              <option>مطلقة</option>
+              <option>أرملة</option>
+            </select>
+          </div>
+          <div>
+            <label for="b_children">هل يوجد اطفال</label>
+            <input id="b_children" required />
+          </div>
+          <div class="full">
+            <label for="b_kidsWish">الرغبه فى الانجاب</label>
+            <input id="b_kidsWish" required />
+          </div>
         </div>
-        <button type="button" class="btn btn-small" onclick="copyWallet()">نسخ الرقم</button>
-      </div>
-    </header>
 
-    <section class="card">
-      <form id="registrationForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="gender">النوع *</label>
-            <select id="gender" required onchange="updateFeeDisplay()">
-              <option value="">اختر النوع</option>
-              <option value="شاب">شاب (100 جنيه)</option>
-              <option value="فتاة">فتاة (50 جنيه)</option>
-            </select>
+        <div class="section-title">السكن والتعليم والأسرة</div>
+        <div class="grid">
+          <div class="full">
+            <label for="b_residence">المحافظة /محل السكن</label>
+            <input id="b_residence" required />
           </div>
-
-          <div class="field">
-            <label for="name">الاسم أو اللقب *</label>
-            <input type="text" id="name" required placeholder="مثال: أ. أحمد / أ. سارة" />
+          <div>
+            <label for="b_edu">المؤهل الدراسي</label>
+            <input id="b_edu" required />
           </div>
-
-          <div class="field">
-            <label for="age">السن *</label>
-            <input type="number" id="age" min="18" max="80" required placeholder="مثال: 28" />
+          <div>
+            <label for="b_job">الوظيفة</label>
+            <input id="b_job" required />
           </div>
-
-          <div class="field">
-            <label for="location">المحافظة والمنطقة *</label>
-            <input type="text" id="location" required placeholder="مثال: الإسكندرية - محرم بك" />
+          <div>
+            <label for="b_siblings">عدد الاخوه ومؤهلاتهم</label>
+            <input id="b_siblings" required />
           </div>
-
-          <div class="field">
-            <label for="maritalStatus">الحالة الاجتماعية *</label>
-            <select id="maritalStatus" required>
-              <option value="">اختر الحالة</option>
-              <option value="أعزب / آنسة">أعزب / آنسة</option>
-              <option value="مطلق / مطلقة">مطلق / مطلقة</option>
-              <option value="أرمل / أرملة">أرمل / أرملة</option>
-            </select>
+          <div>
+            <label for="b_parents">مؤهلات الوالدين</label>
+            <input id="b_parents" required />
           </div>
+        </div>
 
-          <div class="field">
-            <label for="educationJob">المؤهل الدراسي والوظيفة *</label>
-            <input type="text" id="educationJob" required placeholder="مثال: ليسانس حقوق - محامية" />
+        <div class="section-title">الدين والصحة</div>
+        <div class="grid">
+          <div>
+            <label for="b_hijab">الحجاب / الهيئة</label>
+            <input id="b_hijab" required />
           </div>
-
-          <div class="field">
-            <label for="contactPhone">رقم التواصل / ولي الأمر *</label>
-            <input type="tel" id="contactPhone" required placeholder="01xxxxxxxxx" />
+          <div>
+            <label for="b_deen">مستوى التدين والحفاظ على الصلاه</label>
+            <input id="b_deen" required />
           </div>
-
-          <div class="field">
-            <label for="senderWallet">رقم المحفظة المحوّل منها *</label>
-            <input type="tel" id="senderWallet" required placeholder="01xxxxxxxxx" />
+          <div class="full">
+            <label for="b_health">هل تعانى من اى امراض او اعاقات</label>
+            <input id="b_health" required />
           </div>
+        </div>
 
-          <div class="field full">
-            <label for="feeDisplay">الرسوم المستحقة</label>
-            <input type="text" id="feeDisplay" readonly value="اختر النوع لتحديد الرسوم" />
+        <div class="section-title">مواصفات الشريك والشروط</div>
+        <div class="grid">
+          <div>
+            <label for="b_workAfter">العمل بعد الزواج</label>
+            <input id="b_workAfter" required />
           </div>
-
-          <div class="field full">
-            <label for="preferences">المواصفات المطلوبة في الطرف الآخر *</label>
-            <textarea id="preferences" required placeholder="اكتب المواصفات الأساسية بوضوح واحترام..."></textarea>
+          <div>
+            <label for="b_partnerAge">السن المطلوب للشريك</label>
+            <input id="b_partnerAge" required />
           </div>
-
-          <div class="field full">
-            <label for="receiptInput">رفع سكرين شوت تحويل فودافون كاش (إجباري) *</label>
-            <div class="upload-box">
-              <input type="file" id="receiptInput" accept="image/*" required onchange="handleReceiptChange(event)" />
-              <div class="preview-wrap" id="previewWrap">
-                <img id="receiptPreview" alt="معاينة سكرين التحويل" />
-                <button type="button" class="btn btn-small" onclick="clearReceipt()">حذف الصورة</button>
-              </div>
+          <div>
+            <label for="b_housing">نوع السكن المطلوب</label>
+            <input id="b_housing" required />
+          </div>
+          <div>
+            <label for="b_otherGovs">هل تقبلين الزواج من محافظات اخرى</label>
+            <input id="b_otherGovs" required />
+          </div>
+          <div>
+            <label for="b_divorcedWidowed">هل تقبلين بمطلق او ارمل</label>
+            <input id="b_divorcedWidowed" required />
+          </div>
+          <div>
+            <label for="b_partnerMarital">الحالة الاجتماعية المقبولة للشريك</label>
+            <input id="b_partnerMarital" required />
+          </div>
+          <div class="full">
+            <label>أهم 3 شروط في شريك الحياة</label>
+            <div class="grid">
+              <input id="b_c1" placeholder="1. الشرط الأول" required />
+              <input id="b_c2" placeholder="2. الشرط الثاني" required />
+              <input id="b_c3" class="full" placeholder="3. الشرط الثالث" required />
             </div>
           </div>
+        </div>
 
-          <div class="field full" style="margin-top:6px;">
-            <button type="submit" class="btn btn-gold">إصدار كود الطلب وتجهيز الرسالة</button>
+        <div class="section-title">بيانات التواصل</div>
+        <div class="grid">
+          <div>
+            <label for="b_whatsapp">رقم الواتساب</label>
+            <input id="b_whatsapp" type="tel" required />
+          </div>
+          <div>
+            <label for="b_guardian">رقم ولي الأمر</label>
+            <input id="b_guardian" type="tel" required />
           </div>
         </div>
+
+        <div class="pay-box">
+          <strong>رسوم التسجيل (عروس):</strong> 50 جنيه — <strong>فودافون كاش:</strong> <code>01018743789</code>
+        </div>
+
+        <div class="btns">
+          <button type="submit" class="action btn-primary">توليد استمارة العروس</button>
+          <button type="button" class="action btn-secondary copy-btn">نسخ الاستمارة</button>
+          <button type="reset" class="action btn-secondary">مسح الحقول</button>
+        </div>
       </form>
-    </section>
 
-    <footer>
-      صفحة المبادرة الرسمية:
-      <a href="https://www.facebook.com/share/1ddpEMSwuH/" target="_blank" rel="noopener noreferrer">تآلُف للزواج الشرعي</a>
-    </footer>
-  </div>
+      <!-- استمارة عريس -->
+      <form id="groomForm" class="hidden">
+        <div class="section-title">البيانات الأساسية (عريس)</div>
+        <div class="grid">
+          <div>
+            <label for="g_gov">#محافظة</label>
+            <input id="g_gov" placeholder="مثال: الإسكندرية" required />
+          </div>
+          <div>
+            <label for="g_code">كود</label>
+            <input id="g_code" placeholder="يُترك للإدارة أو يُكتب الكود" />
+          </div>
+          <div class="full">
+            <label for="g_name">الاسم الثلاثي (للإدارة فقط)</label>
+            <input id="g_name" required />
+          </div>
+          <div>
+            <label for="g_age">السن</label>
+            <input id="g_age" type="number" min="18" max="85" required />
+          </div>
+          <div>
+            <label for="g_height">الطول</label>
+            <input id="g_height" required />
+          </div>
+          <div>
+            <label for="g_weight">الوزن</label>
+            <input id="g_weight" required />
+          </div>
+          <div>
+            <label for="g_skin">لون البشره</label>
+            <input id="g_skin" required />
+          </div>
+          <div>
+            <label for="g_marital">الحاله الاجتماعيه</label>
+            <select id="g_marital" required>
+              <option value="">اختر...</option>
+              <option>أعزب</option>
+              <option>مطلق</option>
+              <option>أرمل</option>
+              <option>متزوج (يرغب في التعدد)</option>
+            </select>
+          </div>
+          <div>
+            <label for="g_children">هل يوجد اطفال</label>
+            <input id="g_children" required />
+          </div>
+        </div>
 
-  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="notice-ok" id="autoCopyNotice">تم نسخ الرسالة بالكود تلقائياً</div>
-      <div class="code-box">
-        <div style="font-size:13px;color:var(--brown-soft);">كود الطلب الخاص بك</div>
-        <div class="code-val" id="orderCode">TA-0000</div>
-      </div>
+        <div class="section-title">السكن والتعليم والأسرة</div>
+        <div class="grid">
+          <div>
+            <label for="g_residence">المحافظة / السكن</label>
+            <input id="g_residence" required />
+          </div>
+          <div>
+            <label for="g_edu">المؤهل الدراسي</label>
+            <input id="g_edu" required />
+          </div>
+          <div>
+            <label for="g_job">الوظيفة</label>
+            <input id="g_job" required />
+          </div>
+          <div>
+            <label for="g_siblings">عدد الإخوه ومؤهلاتهم</label>
+            <input id="g_siblings" required />
+          </div>
+          <div class="full">
+            <label for="g_parents">مؤهل الوالدين</label>
+            <input id="g_parents" required />
+          </div>
+        </div>
 
-      <div class="msg-preview" id="messageText"></div>
+        <div class="section-title">الإنجاب والصحة والسكن والدين</div>
+        <div class="grid">
+          <div>
+            <label for="g_kids">هل ترغب فى إلانجاب</label>
+            <input id="g_kids" required />
+          </div>
+          <div>
+            <label for="g_health">هل تعانى من اى امراض او اعاقات</label>
+            <input id="g_health" required />
+          </div>
+          <div>
+            <label for="g_housing">موقف السكن (مستقل، بيت عيله، ايجار، تمليك)</label>
+            <input id="g_housing" required />
+          </div>
+          <div>
+            <label for="g_smoking">التدخين</label>
+            <input id="g_smoking" required />
+          </div>
+          <div class="full">
+            <label for="g_deen">مستوى التدين والمحافظه على الصلاه</label>
+            <input id="g_deen" required />
+          </div>
+        </div>
 
-      <div class="modal-actions">
-        <button type="button" class="btn btn-gold" onclick="copyMessageText()">نسخ الرسالة بالكود</button>
-        <a
-          class="btn btn-fb"
-          href="https://www.facebook.com/share/1ddpEMSwuH/"
-          target="_blank"
-          rel="noopener noreferrer"
-          onclick="copyMessageText()"
-        >
-          الدخول إلى صفحة تآلُف لإرسال الكود
-        </a>
-        <button type="button" class="btn btn-outline" onclick="closeModal()">إغلاق</button>
-      </div>
+        <div class="section-title">مواصفات الشريكة والشروط</div>
+        <div class="grid">
+          <div>
+            <label for="g_wifeAge">السن المطلوب للشريكة</label>
+            <input id="g_wifeAge" required />
+          </div>
+          <div>
+            <label for="g_hijab">طبيعة الحجاب المطلوبة</label>
+            <input id="g_hijab" required />
+          </div>
+          <div>
+            <label for="g_wifeEdu">المؤهل المطلوب</label>
+            <input id="g_wifeEdu" required />
+          </div>
+          <div>
+            <label for="g_wifeGovs">المحافظات المطلوبه للعروس</label>
+            <input id="g_wifeGovs" required />
+          </div>
+          <div class="full">
+            <label for="g_divorcedWidowed">هل تقبل بمطلقه او ارمله</label>
+            <input id="g_divorcedWidowed" required />
+          </div>
+          <div class="full">
+            <label>أهم 3 شروط في شريكة الحياة</label>
+            <div class="grid">
+              <input id="g_c1" placeholder="1. الشرط الأول" required />
+              <input id="g_c2" placeholder="2. الشرط الثاني" required />
+              <input id="g_c3" class="full" placeholder="3. الشرط الثالث" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">بيانات التواصل</div>
+        <div class="grid">
+          <div class="full">
+            <label for="g_whatsapp">رقم الواتساب</label>
+            <input id="g_whatsapp" type="tel" required />
+          </div>
+        </div>
+
+        <div class="pay-box">
+          <strong>رسوم التسجيل (عريس):</strong> 100 جنيه — <strong>فودافون كاش:</strong> <code>01018743789</code>
+        </div>
+
+        <div class="btns">
+          <button type="submit" class="action btn-primary">توليد استمارة العريس</button>
+          <button type="button" class="action btn-secondary copy-btn">نسخ الاستمارة</button>
+          <button type="reset" class="action btn-secondary">مسح الحقول</button>
+        </div>
+      </form>
+
+      <div id="status" class="status"></div>
+    </div>
+
+    <div class="card">
+      <strong>معاينة الاستمارة الجاهزة للنسخ:</strong>
+      <div id="preview" class="preview">اختاري استمارة عروس أو عريس، املئي البيانات، واضغطي «توليد» ليظهر النص هنا.</div>
     </div>
   </div>
 
   <script>
-    const PAGE_URL = "https://www.facebook.com/share/1ddpEMSwuH/";
-    let receiptFileName = "";
-    let latestMessage = "";
+    const tabBride = document.getElementById("tabBride");
+    const tabGroom = document.getElementById("tabGroom");
+    const brideForm = document.getElementById("brideForm");
+    const groomForm = document.getElementById("groomForm");
+    const preview = document.getElementById("preview");
+    const statusEl = document.getElementById("status");
 
-    function updateFeeDisplay() {
-      const gender = document.getElementById("gender").value;
-      const feeInput = document.getElementById("feeDisplay");
-      if (gender === "شاب") feeInput.value = "100 جنيه مصري";
-      else if (gender === "فتاة") feeInput.value = "50 جنيه مصري";
-      else feeInput.value = "اختر النوع لتحديد الرسوم";
+    let activeType = "bride";
+    const v = (id) => document.getElementById(id).value.trim() || "—";
+
+    function switchTab(type) {
+      activeType = type;
+      const isBride = type === "bride";
+      brideForm.classList.toggle("hidden", !isBride);
+      groomForm.classList.toggle("hidden", isBride);
+      tabBride.classList.toggle("active", isBride);
+      tabGroom.classList.toggle("active", !isBride);
+      tabBride.setAttribute("aria-selected", isBride);
+      tabGroom.setAttribute("aria-selected", !isBride);
+      statusEl.textContent = "";
     }
 
-    function copyWallet() {
-      const num = document.getElementById("walletNumber").textContent.trim();
-      navigator.clipboard?.writeText(num).then(() => alert("تم نسخ رقم فودافون كاش: " + num));
-    }
+    tabBride.addEventListener("click", () => switchTab("bride"));
+    tabGroom.addEventListener("click", () => switchTab("groom"));
 
-    function handleReceiptChange(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      receiptFileName = file.name;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        document.getElementById("receiptPreview").src = e.target.result;
-        document.getElementById("previewWrap").style.display = "flex";
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearReceipt() {
-      document.getElementById("receiptInput").value = "";
-      document.getElementById("receiptPreview").src = "";
-      document.getElementById("previewWrap").style.display = "none";
-      receiptFileName = "";
-    }
-
-    function buildMessage(code) {
-      const gender = document.getElementById("gender").value;
-      const name = document.getElementById("name").value.trim();
-      const age = document.getElementById("age").value.trim();
-      const location = document.getElementById("location").value.trim();
-      const maritalStatus = document.getElementById("maritalStatus").value;
-      const educationJob = document.getElementById("educationJob").value.trim();
-      const contactPhone = document.getElementById("contactPhone").value.trim();
-      const senderWallet = document.getElementById("senderWallet").value.trim();
-      const fee = document.getElementById("feeDisplay").value;
-      const preferences = document.getElementById("preferences").value.trim();
-
+    function buildBrideText() {
       return [
-        "طلب تسجيل جديد — مبادرة تآلُف للزواج الشرعي",
-        "كود الطلب: " + code,
-        "النوع: " + gender,
-        "الاسم/اللقب: " + name,
-        "السن: " + age,
-        "المحافظة والمنطقة: " + location,
-        "الحالة الاجتماعية: " + maritalStatus,
-        "المؤهل والوظيفة: " + educationJob,
-        "رقم التواصل/ولي الأمر: " + contactPhone,
-        "الرسوم: " + fee,
-        "رقم المحفظة المحوّل منها: " + senderWallet,
-        "صورة التحويل: مرفقة (" + (receiptFileName || "سكرين شوت") + ")",
-        "المواصفات المطلوبة: " + preferences
+        "🤍 استمارة طلب زواج (عروس) — مبادرة تآلف",
+        `#${v("b_govTag")}/`,
+        `كود/${v("b_code")}`,
+        `السن: ${v("b_age")}`,
+        `الطول: ${v("b_height")}`,
+        `الوزن: ${v("b_weight")}`,
+        `لون البشره: ${v("b_skin")}`,
+        `الحالة الاجتماعيه: ${v("b_marital")}`,
+        `هل يوجد اطفال: ${v("b_children")}`,
+        `الرغبه فى الانجاب: ${v("b_kidsWish")}`,
+        "",
+        `المحافظة /محل السكن: ${v("b_residence")}`,
+        `المؤهل الدراسي: ${v("b_edu")}`,
+        `الوظيفة: ${v("b_job")}`,
+        `عدد الاخوه ومؤهلاتهم: ${v("b_siblings")}`,
+        `مؤهلات الوالدين: ${v("b_parents")}`,
+        "",
+        `الحجاب / الهيئة: ${v("b_hijab")}`,
+        `مستوى التدين والحفاظ على الصلاه: ${v("b_deen")}`,
+        `هل تعانى من اى امراض او اعاقات: ${v("b_health")}`,
+        "",
+        `العمل بعد الزواج: ${v("b_workAfter")}`,
+        `السن المطلوب للشريك: ${v("b_partnerAge")}`,
+        `نوع السكن المطلوب: ${v("b_housing")}`,
+        `هل تقبلين الزواج من محافظات اخرى: ${v("b_otherGovs")}`,
+        `هل تقبلين بمطلق او ارمل: ${v("b_divorcedWidowed")}`,
+        `الحالة الاجتماعية المقبولة للشريك: ${v("b_partnerMarital")}`,
+        "أهم 3 شروط في شريك الحياة:",
+        `1. ${v("b_c1")}`,
+        `2. ${v("b_c2")}`,
+        `3. ${v("b_c3")}`,
+        "",
+        `رقم الواتساب: ${v("b_whatsapp")}`,
+        `رقم ولي الأمر: ${v("b_guardian")}`
       ].join("\n");
     }
 
-    function copyMessageText() {
-      if (!latestMessage) return;
-      const notice = document.getElementById("autoCopyNotice");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(latestMessage).then(() => {
-          notice.textContent = "تم نسخ الرسالة بالكود — الصقها في رسائل الصفحة وأرفق الصورة";
-        }).catch(() => {
-          notice.textContent = "انسخ الرسالة يدوياً ثم افتح الصفحة";
-        });
-      }
+    function buildGroomText() {
+      return [
+        "🤍 استمارة طلب زواج (عريس) — مبادرة تآلف",
+        `#محافظة: ${v("g_gov")}`,
+        `كود/${v("g_code")}`,
+        `الاسم الثلاثي (للإدارة فقط): ${v("g_name")}`,
+        "",
+        `السن: ${v("g_age")}`,
+        `الطول: ${v("g_height")}`,
+        `الوزن: ${v("g_weight")}`,
+        `لون البشره: ${v("g_skin")}`,
+        `الحاله الاجتماعيه: ${v("g_marital")}`,
+        `هل يوجد اطفال: ${v("g_children")}`,
+        "",
+        `المحافظة / السكن: ${v("g_residence")}`,
+        `المؤهل الدراسي: ${v("g_edu")}`,
+        "",
+        `الوظيفة: ${v("g_job")}`,
+        `عدد الإخوه ومؤهلاتهم: ${v("g_siblings")}`,
+        `مؤهل الوالدين: ${v("g_parents")}`,
+        "",
+        `هل ترغب فى إلانجاب: ${v("g_kids")}`,
+        `هل تعانى من اى امراض او اعاقات: ${v("g_health")}`,
+        "",
+        `موقف السكن,(مستقل،بيت عيله،ايجار،تمليك): ${v("g_housing")}`,
+        `التدخين: ${v("g_smoking")}`,
+        `مستوى التدين والمحافظه على الصلاه: ${v("g_deen")}`,
+        "",
+        `السن المطلوب للشريكة: ${v("g_wifeAge")}`,
+        `طبيعة الحجاب المطلوبة: ${v("g_hijab")}`,
+        `المؤهل المطلوب: ${v("g_wifeEdu")}`,
+        `المحافظات المطلوبه للعروس: ${v("g_wifeGovs")}`,
+        `هل تقبل بمطلقه او ارمله: ${v("g_divorcedWidowed")}`,
+        "أهم 3 شروط في شريكة الحياة:",
+        `1. ${v("g_c1")}`,
+        `2. ${v("g_c2")}`,
+        `3. ${v("g_c3")}`,
+        "",
+        `رقم الواتساب: ${v("g_whatsapp")}`
+      ].join("\n");
     }
 
-    function openModal() {
-      document.getElementById("confirmModal").classList.add("open");
+    function getCurrentText() {
+      return activeType === "bride" ? buildBrideText() : buildGroomText();
     }
 
-    function closeModal() {
-      document.getElementById("confirmModal").classList.remove("open");
-    }
-
-    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+    brideForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!document.getElementById("receiptInput").files.length) {
-        alert("يرجى رفع سكرين شوت تحويل فودافون كاش أولاً.");
-        return;
-      }
-      const randomPart = Math.floor(1000 + Math.random() * 9000);
-      const code = "TA-" + randomPart;
-      latestMessage = buildMessage(code);
+      preview.textContent = buildBrideText();
+      statusEl.textContent = "تم توليد استمارة العروس بنجاح.";
+    });
 
-      document.getElementById("orderCode").textContent = code;
-      document.getElementById("messageText").textContent = latestMessage;
-      copyMessageText();
-      openModal();
+    groomForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      preview.textContent = buildGroomText();
+      statusEl.textContent = "تم توليد استمارة العريس بنجاح.";
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = getCurrentText();
+        preview.textContent = text;
+        try {
+          await navigator.clipboard.writeText(text);
+          statusEl.textContent = "تم نسخ الاستمارة إلى الحافظة.";
+        } catch {
+          statusEl.textContent = "ظللي النص في المعاينة وانسخيه يدويًا.";
+        }
+      });
     });
   </script>
 </body>
