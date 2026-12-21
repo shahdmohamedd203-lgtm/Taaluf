@@ -24,62 +24,123 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+      background:
+        radial-gradient(circle at top right, rgba(235, 216, 211, 0.55), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(184, 139, 74, 0.14), transparent 45%),
+        linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
       color: var(--brown);
       line-height: 1.7;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto;
       padding: 20px 16px 56px;
     }
 
     header.hero {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px;
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 0 20px 26px;
       text-align: center;
-      box-shadow: 0 12px 32px rgba(75, 53, 38, 0.08);
+      box-shadow: 0 14px 36px rgba(75, 53, 38, 0.09);
       margin-bottom: 18px;
-      position: relative;
       overflow: hidden;
     }
 
-    header.hero::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 6px;
-      background: linear-gradient(90deg, var(--pink), var(--gold), var(--pink));
+    .hero-banner {
+      margin: 0 -20px;
+      height: 108px;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.45), transparent 40%),
+        linear-gradient(135deg, #ebd8d3 0%, #e7cfa8 50%, #dfd0be 100%);
+      border-bottom: 2px solid rgba(184, 139, 74, 0.35);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 14px;
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--pink);
-      color: var(--brown);
-      font-weight: 700;
+    .top-pill {
+      background: var(--brown);
+      color: #fff;
       font-size: 0.85rem;
-      padding: 5px 14px;
+      font-weight: 700;
+      padding: 5px 18px;
       border-radius: 999px;
-      border: 1px solid #dec3bc;
-      margin-bottom: 10px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(75, 53, 38, 0.16);
+    }
+
+    .emblem-wrap {
+      width: 96px;
+      height: 96px;
+      margin: -48px auto 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff, var(--cream));
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(75, 53, 38, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .emblem-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .emblem-fallback {
+      font-size: 2.1rem;
+      line-height: 1;
     }
 
     h1 {
-      margin: 0 0 8px;
-      font-size: 1.65rem;
+      margin: 4px 0 10px;
+      font-size: 1.7rem;
       color: var(--brown);
-      letter-spacing: -0.2px;
+    }
+
+    .ayah-box {
+      max-width: 620px;
+      margin: 0 auto 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fdf9f3, #f7ece8);
+      border: 1px solid rgba(184, 139, 74, 0.45);
+      color: var(--brown);
+      font-size: 1.08rem;
+      font-weight: 700;
     }
 
     .subtitle {
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       max-width: 560px;
       color: var(--brown-soft);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pillar {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--brown);
     }
 
     .tabs {
@@ -91,7 +152,7 @@
     }
 
     .tab-btn {
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-radius: 14px;
       border: 1.5px solid var(--border);
       background: var(--cream);
@@ -154,7 +215,6 @@
       font: inherit;
       background: #fcfaf7;
       color: var(--brown);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     input:focus, select:focus {
@@ -197,10 +257,7 @@
       font: inherit;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease;
     }
-
-    button.action:active { transform: scale(0.98); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--gold-dark), var(--gold));
@@ -242,16 +299,37 @@
 
     @media (max-width: 620px) {
       .grid { grid-template-columns: 1fr; }
-      h1 { font-size: 1.4rem; }
+      h1 { font-size: 1.42rem; }
+      .ayah-box { font-size: 0.98rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="hero">
-      <div class="badge">تآلُف للزواج الشرعي</div>
-      <h1>🤍 مبادرة تآلف للزواج الشرعي</h1>
-      <p class="subtitle">اختاري نوع الاستمارة، املئي البيانات بدقة، وبعدها ولّدي النص وانسخيه مع إرفاق سكرين التحويل.</p>
+      <div class="hero-banner">
+        <span class="top-pill">مبادرة تآلف للزواج الشرعي</span>
+      </div>
+
+      <div class="emblem-wrap">
+        <img src="logo.png" alt="شعار مبادرة تآلف" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <span class="emblem-fallback" style="display:none;">🤍</span>
+      </div>
+
+      <h1>تآلُف للزواج الشرعي</h1>
+
+      <div class="ayah-box">
+        ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾
+      </div>
+
+      <p class="subtitle">نسعى للتوفيق بين القلوب بالحلال، بضوابط شرعية. اختاري نوع الاستمارة، املئي البيانات بدقة، وبعدها ولّدي النص وانسخيه مع إرفاق سكرين التحويل.</p>
+
+      <div class="pillars">
+        <span class="pillar">✔ خصوصية وأمان</span>
+        <span class="pillar">🌱 فرصة لبناء أسرة مستقرة</span>
+        <span class="pillar">🤝 منصة جادة للتوفيق</span>
+      </div>
+
       <div class="tabs" role="tablist">
         <button type="button" id="tabBride" class="tab-btn active" role="tab" aria-selected="true">استمارة عروس</button>
         <button type="button" id="tabGroom" class="tab-btn" role="tab" aria-selected="false">استمارة عريس</button>
@@ -580,62 +658,4 @@
     function switchTab(type) {
       activeType = type;
       const isBride = type === "bride";
-      brideForm.classList.toggle("hidden", !isBride);
-      groomForm.classList.toggle("hidden", isBride);
-      tabBride.classList.toggle("active", isBride);
-      tabGroom.classList.toggle("active", !isBride);
-      tabBride.setAttribute("aria-selected", isBride);
-      tabGroom.setAttribute("aria-selected", !isBride);
-      statusEl.classList.remove("show");
-    }
-
-    tabBride.addEventListener("click", () => switchTab("bride"));
-    tabGroom.addEventListener("click", () => switchTab("groom"));
-
-    function buildBrideText() {
-      return [
-        "🤍 استمارة طلب زواج (عروس) — مبادرة تآلف",
-        `#${v("b_govTag")}/`,
-        `كود/${v("b_code")}`,
-        `السن: ${v("b_age")}`,
-        `الطول: ${v("b_height")}`,
-        `الوزن: ${v("b_weight")}`,
-        `لون البشره: ${v("b_skin")}`,
-        `الحالة الاجتماعيه: ${v("b_marital")}`,
-        `هل يوجد اطفال: ${v("b_children")}`,
-        `الرغبه فى الانجاب: ${v("b_kidsWish")}`,
-        "",
-        `المحافظة /محل السكن: ${v("b_residence")}`,
-        `المؤهل الدراسي: ${v("b_edu")}`,
-        `الوظيفة: ${v("b_job")}`,
-        `عدد الاخوه ومؤهلاتهم: ${v("b_siblings")}`,
-        `مؤهلات الوالدين: ${v("b_parents")}`,
-        "",
-        `الحجاب / الهيئة: ${v("b_hijab")}`,
-        `مستوى التدين والحفاظ على الصلاه: ${v("b_deen")}`,
-        `هل تعانى من اى امراض او اعاقات: ${v("b_health")}`,
-        "",
-        `العمل بعد الزواج: ${v("b_workAfter")}`,
-        `السن المطلوب للشريك: ${v("b_partnerAge")}`,
-        `نوع السكن المطلوب: ${v("b_housing")}`,
-        `هل تقبلين الزواج من محافظات اخرى: ${v("b_otherGovs")}`,
-        `هل تقبلين بمطلق او ارمل: ${v("b_divorcedWidowed")}`,
-        `الحالة الاجتماعية المقبولة للشريك: ${v("b_partnerMarital")}`,
-        "أهم 3 شروط في شريك الحياة:",
-        `1. ${v("b_c1")}`,
-        `2. ${v("b_c2")}`,
-        `3. ${v("b_c3")}`,
-        "",
-        `رقم الواتساب: ${v("b_whatsapp")}`,
-        `رقم ولي الأمر: ${v("b_guardian")}`
-      ].join("\n");
-    }
-
-    function buildGroomText() {
-      return [
-        "🤍 استمارة طلب زواج (عريس) — مبادرة تآلف",
-        `#محافظة: ${v("g_gov")}`,
-        `كود/${v("g_code")}`,
-        `الاسم الثلاثي (للإدارة فقط): ${v("g_name")}`,
-        "",
-        `الس
+      brideForm.classList.toggle("hidd
