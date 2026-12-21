@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مبادرة تآلُف للزواج الشرعي</title>
+  <style>
+    :root {
+      --cream: #f8f4ed;
+      --cream-2: #efe7da;
+      --brown: #4b3526;
+      --brown-soft: #7a5c46;
+      --gold: #b88b4a;
+      --gold-dark: #946a30;
+      --pink: #ebd8d3;
+      --card: #ffffff;
+      --border: #e4d8c8;
+      --success: #246b45;
+      --success-bg: #eaf6ef;
+      --fb: #1877f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
+      color: var(--brown);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header.hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(75, 53, 38, 0.08);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pink);
+      color: var(--brown);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: var(--brown);
+    }
+
+    .subtitle {
+      margin: 0 auto 18px;
+      max-width: 560px;
+      color: var(--brown-soft);
+      font-size: 15px;
+    }
+
+    .fees-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .fee-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .fee-card strong {
+      display: block;
+      font-size: 18px;
+      color: var(--gold-dark);
+    }
+
+    .wallet-box {
+      margin-top: 14px;
+      background: #fdf9f2;
+      border: 1px dashed var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wallet-num {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 32px rgba(75, 53, 38, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fffdfb;
+      color: var(--brown);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .upload-box {
+      border: 2px dashed var(--gold);
+      background: #fdfaf5;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .preview-wrap {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-wrap img {
+      max-width: 240px;
+      max-height: 240px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-small {
+      padding: 8px 14px;
+      font-size: 13px;
+      background: var(--brown);
+      color: #fff;
+    }
+
+    .btn-fb {
+      background: var(--fb);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-outline {
+      background: var(--cream);
+      color: var(--brown);
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 24, 16, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .code-box {
+      background: var(--cream);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .code-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold-dark);
+      letter-spacing: 1px;
+    }
+
+    .msg-preview {
+      background: #faf7f2;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 13.5px;
+      white-space: pre-line;
+      margin: 12px 0;
+    }
+
+    .notice-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      color: var(--brown-soft);
+      font-size: 14px;
+    }
+
+    footer a {
+      color: var(--brown);
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid, .fees-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">مبادرة تآلُف للزواج الشرعي</div>
+      <h1>استمارة التسجيل والانضمام</h1>
+      <p class="subtitle">خطوات منظمة بسرية تامة وجدية؛ املأ البيانات، ارفع سكرين شوت التحويل، ثم انسخ الكود وأرسله في رسائل الصفحة.</p>
+
+      <div class="fees-grid">
+        <div class="fee-card">
+          <span>رسوم تسجيل الشباب</span>
+          <strong>100 جنيه مصري</strong>
+        </div>
+        <div class="fee-card">
+          <span>رسوم تسجيل الفتيات</span>
+          <strong>50 جنيه مصري</strong>
+        </div>
+      </div>
+
+      <div class="wallet-box">
+        <div>
+          <div style="font-size:13px;color:var(--brown-soft);">محفظة فودافون كاش الرسمية:</div>
+          <span class="wallet-num" id="walletNumber">01018743789</span>
+        </div>
+        <button type="button" class="btn btn-small" onclick="copyWallet()">نسخ الرقم</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <form id="registrationForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="gender">النوع *</label>
+            <select id="gender" required onchange="updateFeeDisplay()">
+              <option value="">اختر النوع</option>
+              <option value="شاب">شاب (100 جنيه)</option>
+              <option value="فتاة">فتاة (50 جنيه)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="name">الاسم أو اللقب *</label>
+            <input type="text" id="name" required placeholder="مثال: أ. أحمد / أ. سارة" />
+          </div>
+
+          <div class="field">
+            <label for="age">السن *</label>
+            <input type="number" id="age" min="18" max="80" required placeholder="مثال: 28" />
+          </div>
+
+          <div class="field">
+            <label for="location">المحافظة والمنطقة *</label>
+            <input type="text" id="location" required placeholder="مثال: الإسكندرية - محرم بك" />
+          </div>
+
+          <div class="field">
+            <label for="maritalStatus">الحالة الاجتماعية *</label>
+            <select id="maritalStatus" required>
+              <option value="">اختر الحالة</option>
+              <option value="أعزب / آنسة">أعزب / آنسة</option>
+              <option value="مطلق / مطلقة">مطلق / مطلقة</option>
+              <option value="أرمل / أرملة">أرمل / أرملة</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="educationJob">المؤهل الدراسي والوظيفة *</label>
+            <input type="text" id="educationJob" required placeholder="مثال: ليسانس حقوق - محامية" />
+          </div>
+
+          <div class="field">
+            <label for="contactPhone">رقم التواصل / ولي الأمر *</label>
+            <input type="tel" id="contactPhone" required placeholder="01xxxxxxxxx" />
+          </div>
+
+          <div class="field">
+            <label for="senderWallet">رقم المحفظة المحوّل منها *</label>
+            <input type="tel" id="senderWallet" required placeholder="01xxxxxxxxx" />
+          </div>
+
+          <div class="field full">
+            <label for="feeDisplay">الرسوم المستحقة</label>
+            <input type="text" id="feeDisplay" readonly value="اختر النوع لتحديد الرسوم" />
+          </div>
+
+          <div class="field full">
+            <label for="preferences">المواصفات المطلوبة في الطرف الآخر *</label>
+            <textarea id="preferences" required placeholder="اكتب المواصفات الأساسية بوضوح واحترام..."></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="receiptInput">رفع سكرين شوت تحويل فودافون كاش (إجباري) *</label>
+            <div class="upload-box">
+              <input type="file" id="receiptInput" accept="image/*" required onchange="handleReceiptChange(event)" />
+              <div class="preview-wrap" id="previewWrap">
+                <img id="receiptPreview" alt="معاينة سكرين التحويل" />
+                <button type="button" class="btn btn-small" onclick="clearReceipt()">حذف الصورة</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field full" style="margin-top:6px;">
+            <button type="submit" class="btn btn-gold">إصدار كود الطلب وتجهيز الرسالة</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      صفحة المبادرة الرسمية:
+      <a href="https://www.facebook.com/share/1ddpEMSwuH/" target="_blank" rel="noopener noreferrer">تآلُف للزواج الشرعي</a>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="notice-ok" id="autoCopyNotice">تم نسخ الرسالة بالكود تلقائياً</div>
+      <div class="code-box">
+        <div style="font-size:13px;color:var(--brown-soft);">كود الطلب الخاص بك</div>
+        <div class="code-val" id="orderCode">TA-0000</div>
+      </div>
+
+      <div class="msg-preview" id="messageText"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-gold" onclick="copyMessageText()">نسخ الرسالة بالكود</button>
+        <a
+          class="btn btn-fb"
+          href="https://www.facebook.com/share/1ddpEMSwuH/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="copyMessageText()"
+        >
+          الدخول إلى صفحة تآلُف لإرسال الكود
+        </a>
+        <button type="button" class="btn btn-outline" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAGE_URL = "https://www.facebook.com/share/1ddpEMSwuH/";
+    let receiptFileName = "";
+    let latestMessage = "";
+
+    function updateFeeDisplay() {
+      const gender = document.getElementById("gender").value;
+      const feeInput = document.getElementById("feeDisplay");
+      if (gender === "شاب") feeInput.value = "100 جنيه مصري";
+      else if (gender === "فتاة") feeInput.value = "50 جنيه مصري";
+      else feeInput.value = "اختر النوع لتحديد الرسوم";
+    }
+
+    function copyWallet() {
+      const num = document.getElementById("walletNumber").textContent.trim();
+      navigator.clipboard?.writeText(num).then(() => alert("تم نسخ رقم فودافون كاش: " + num));
+    }
+
+    function handleReceiptChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      receiptFileName = file.name;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById("receiptPreview").src = e.target.result;
+        document.getElementById("previewWrap").style.display = "flex";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearReceipt() {
+      document.getElementById("receiptInput").value = "";
+      document.getElementById("receiptPreview").src = "";
+      document.getElementById("previewWrap").style.display = "none";
+      receiptFileName = "";
+    }
+
+    function buildMessage(code) {
+      const gender = document.getElementById("gender").value;
+      const name = document.getElementById("name").value.trim();
+      const age = document.getElementById("age").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const maritalStatus = document.getElementById("maritalStatus").value;
+      const educationJob = document.getElementById("educationJob").value.trim();
+      const contactPhone = document.getElementById("contactPhone").value.trim();
+      const senderWallet = document.getElementById("senderWallet").value.trim();
+      const fee = document.getElementById("feeDisplay").value;
+      const preferences = document.getElementById("preferences").value.trim();
+
+      return [
+        "طلب تسجيل جديد — مبادرة تآلُف للزواج الشرعي",
+        "كود الطلب: " + code,
+        "النوع: " + gender,
+        "الاسم/اللقب: " + name,
+        "السن: " + age,
+        "المحافظة والمنطقة: " + location,
+        "الحالة الاجتماعية: " + maritalStatus,
+        "المؤهل والوظيفة: " + educationJob,
+        "رقم التواصل/ولي الأمر: " + contactPhone,
+        "الرسوم: " + fee,
+        "رقم المحفظة المحوّل منها: " + senderWallet,
+        "صورة التحويل: مرفقة (" + (receiptFileName || "سكرين شوت") + ")",
+        "المواصفات المطلوبة: " + preferences
+      ].join("\n");
+    }
+
+    function copyMessageText() {
+      if (!latestMessage) return;
+      const notice = document.getElementById("autoCopyNotice");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(latestMessage).then(() => {
+          notice.textContent = "تم نسخ الرسالة بالكود — الصقها في رسائل الصفحة وأرفق الصورة";
+        }).catch(() => {
+          notice.textContent = "انسخ الرسالة يدوياً ثم افتح الصفحة";
+        });
+      }
+    }
+
+    function openModal() {
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("confirmModal").classList.remove("open");
+    }
+
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!document.getElementById("receiptInput").files.length) {
+        alert("يرجى رفع سكرين شوت تحويل فودافون كاش أولاً.");
+        return;
+      }
+      const randomPart = Math.floor(1000 + Math.random() * 9000);
+      const code = "TA-" + randomPart;
+      latestMessage = buildMessage(code);
+
+      document.getElementById("orderCode").textContent = code;
+      document.getElementById("messageText").textContent = latestMessage;
+      copyMessageText();
+      openModal();
+    });
+  </script>
+</body>
+</html>
