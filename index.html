@@ -1,661 +1,285 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مبادرة تآلف للزواج الشرعي</title>
-  <style>
-    :root {
-      --cream: #f8f4ed;
-      --cream-2: #efe7da;
-      --brown: #4b3526;
-      --brown-soft: #7a5c46;
-      --gold: #b88b4a;
-      --gold-dark: #946a30;
-      --pink: #ebd8d3;
-      --card: #ffffff;
-      --border: #e4d8c8;
-      --success: #246b45;
-      --success-bg: #eaf6ef;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبادرة تآلُف للزواج الشرعي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(235, 216, 211, 0.55), transparent 45%),
-        radial-gradient(circle at bottom left, rgba(184, 139, 74, 0.14), transparent 45%),
-        linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%);
-      color: var(--brown);
-      line-height: 1.7;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 20px 16px 56px;
-    }
-
-    header.hero {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 26px;
-      padding: 0 20px 26px;
-      text-align: center;
-      box-shadow: 0 14px 36px rgba(75, 53, 38, 0.09);
-      margin-bottom: 18px;
-      overflow: hidden;
-    }
-
-    .hero-banner {
-      margin: 0 -20px;
-      height: 108px;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.45), transparent 40%),
-        linear-gradient(135deg, #ebd8d3 0%, #e7cfa8 50%, #dfd0be 100%);
-      border-bottom: 2px solid rgba(184, 139, 74, 0.35);
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 14px;
-    }
-
-    .top-pill {
-      background: var(--brown);
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 5px 18px;
-      border-radius: 999px;
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 4px 12px rgba(75, 53, 38, 0.16);
-    }
-
-    .emblem-wrap {
-      width: 96px;
-      height: 96px;
-      margin: -48px auto 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fff, var(--cream));
-      border: 3px solid var(--gold);
-      box-shadow: 0 8px 22px rgba(75, 53, 38, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .emblem-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .emblem-fallback {
-      font-size: 2.1rem;
-      line-height: 1;
-    }
-
-    h1 {
-      margin: 4px 0 10px;
-      font-size: 1.7rem;
-      color: var(--brown);
-    }
-
-    .ayah-box {
-      max-width: 620px;
-      margin: 0 auto 12px;
-      padding: 12px 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #fdf9f3, #f7ece8);
-      border: 1px solid rgba(184, 139, 74, 0.45);
-      color: var(--brown);
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .subtitle {
-      margin: 0 auto 16px;
-      max-width: 560px;
-      color: var(--brown-soft);
-      font-size: 0.96rem;
-    }
-
-    .pillars {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .pillar {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 13px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--brown);
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      max-width: 460px;
-      margin: 0 auto;
-    }
-
-    .tab-btn {
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--cream);
-      color: var(--brown);
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--brown), #634632);
-      color: #fff;
-      border-color: var(--brown);
-      box-shadow: 0 6px 16px rgba(75, 53, 38, 0.18);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px;
-      box-shadow: 0 10px 28px rgba(75, 53, 38, 0.06);
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      margin: 22px 0 12px;
-      padding: 0 10px 6px 0;
-      border-right: 4px solid var(--gold);
-      border-bottom: 1px solid var(--border);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--brown);
-    }
-
-    .section-title:first-child { margin-top: 0; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .full { grid-column: 1 / -1; }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--brown);
-      margin-bottom: 5px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      font: inherit;
-      background: #fcfaf7;
-      color: var(--brown);
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      background: #fff;
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(184, 139, 74, 0.18);
-    }
-
-    .pay-box {
-      margin-top: 20px;
-      padding: 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #fdf8f2, var(--pink));
-      border: 1px dashed var(--gold-dark);
-      color: var(--brown);
-      font-size: 0.95rem;
-    }
-
-    .pay-box code {
-      background: #fff;
-      padding: 2px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-weight: 700;
-      color: var(--gold-dark);
-    }
-
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    button.action {
-      border: 0;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(148, 106, 48, 0.24);
-    }
-
-    .btn-secondary {
-      background: var(--cream-2);
-      color: var(--brown);
-      border: 1px solid var(--border);
-    }
-
-    .status {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--success-bg);
-      color: var(--success);
-      font-weight: 700;
-      font-size: 0.92rem;
-      display: none;
-    }
-
-    .status.show { display: block; }
-
-    .preview {
-      white-space: pre-wrap;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 10px;
-      font-size: 0.95rem;
-      color: var(--brown);
-    }
-
-    .hidden { display: none; }
-
-    @media (max-width: 620px) {
-      .grid { grid-template-columns: 1fr; }
-      h1 { font-size: 1.42rem; }
-      .ayah-box { font-size: 0.98rem; }
-    }
-  </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: { 50: '#FDFBF8', 100: '#FAF6F0', 200: '#F3ECE1', 300: '#E6D9C6' },
+                        brown: { 600: '#7A543E', 700: '#5C3D2E', 800: '#4A3222', 900: '#362216' },
+                        gold: { 400: '#DFB36B', 500: '#C69249', 600: '#A87632' },
+                        rose: { 100: '#F9EBEE', 400: '#D88C9A', 500: '#C26D7D' }
+                    },
+                    fontFamily: { sans: ['Cairo', 'sans-serif'], serif: ['Amiri', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FAF6F0; color: #4A3222; font-family: 'Cairo', sans-serif; }
+        .font-quran { font-family: 'Amiri', serif; }
+        .islamic-pattern {
+            background-image: radial-gradient(#C69249 0.75px, transparent 0.75px), radial-gradient(#C69249 0.75px, #FAF6F0 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            background-color: #FAF6F0;
+        }
+        .gold-gradient { background: linear-gradient(135deg, #C69249 0%, #DFB36B 50%, #A87632 100%); }
+        .brown-gradient { background: linear-gradient(135deg, #4A3222 0%, #5C3D2E 100%); }
+    </style>
 </head>
-<body>
-  <div class="container">
-    <header class="hero">
-      <div class="hero-banner">
-        <span class="top-pill">مبادرة تآلف للزواج الشرعي</span>
-      </div>
+<body class="antialiased selection:bg-gold-500 selection:text-white">
 
-      <div class="emblem-wrap">
-        <img src="logo.png" alt="شعار مبادرة تآلف" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-        <span class="emblem-fallback" style="display:none;">🤍</span>
-      </div>
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 translate-y-24 opacity-0 pointer-events-none">
+        <div class="bg-brown-800 text-cream-50 px-6 py-3 rounded-2xl shadow-2xl border border-gold-500/40 flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
+            <span id="toast-message" class="font-semibold text-sm sm:text-base">تم النسخ بنجاح!</span>
+        </div>
+    </div>
 
-      <h1>تآلُف للزواج الشرعي</h1>
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-cream-300 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl brown-gradient flex items-center justify-center text-gold-400 shadow-md border border-gold-500/40 overflow-hidden">
+                    <img src="logo.png" alt="شعار تآلف" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="hidden items-center justify-center w-full h-full"><i class="fa-solid fa-heart text-lg"></i></span>
+                </div>
+                <div>
+                    <h1 class="font-quran font-bold text-xl sm:text-2xl text-brown-800 leading-tight">مبادرة تآلُف</h1>
+                    <p class="text-xs text-gold-600 font-semibold">للزواج الشرعي</p>
+                </div>
+            </a>
 
-      <div class="ayah-box">
-        ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾
-      </div>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-brown-700">
+                <a href="#about" class="hover:text-gold-600 transition-colors">عن المبادرة</a>
+                <a href="#fees" class="hover:text-gold-600 transition-colors">رسوم الاشتراك</a>
+                <a href="#register" class="hover:text-gold-600 transition-colors">استمارة التسجيل</a>
+                <a href="#preview-section" class="hover:text-gold-600 transition-colors">معاينة وإرسال</a>
+            </nav>
 
-      <p class="subtitle">نسعى للتوفيق بين القلوب بالحلال، بضوابط شرعية. اختاري نوع الاستمارة، املئي البيانات بدقة، وبعدها ولّدي النص وانسخيه مع إرفاق سكرين التحويل.</p>
+            <div class="flex items-center gap-2">
+                <a href="#register" class="gold-gradient text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-md hover:opacity-95 transition-all">
+                    سجّل الآن
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl bg-cream-200 text-brown-800 hover:bg-cream-300">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
 
-      <div class="pillars">
-        <span class="pillar">✔ خصوصية وأمان</span>
-        <span class="pillar">🌱 فرصة لبناء أسرة مستقرة</span>
-        <span class="pillar">🤝 منصة جادة للتوفيق</span>
-      </div>
-
-      <div class="tabs" role="tablist">
-        <button type="button" id="tabBride" class="tab-btn active" role="tab" aria-selected="true">استمارة عروس</button>
-        <button type="button" id="tabGroom" class="tab-btn" role="tab" aria-selected="false">استمارة عريس</button>
-      </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-t border-cream-200 px-4 py-3 space-y-2">
+            <a href="#about" class="block py-2 px-3 rounded-xl text-brown-800 font-semibold hover:bg-cream-200">عن المبادرة</a>
+            <a href="#fees" class="block py-2 px-3 rounded-xl text-brown-800 font-semibold hover:bg-cream-200">رسوم الاشتراك</a>
+            <a href="#register" class="block py-2 px-3 rounded-xl text-brown-800 font-semibold hover:bg-cream-200">استمارة التسجيل</a>
+            <a href="#preview-section" class="block py-2 px-3 rounded-xl text-brown-800 font-semibold hover:bg-cream-200">معاينة وإرسال</a>
+        </div>
     </header>
 
-    <section class="card">
-      <!-- استمارة عروس -->
-      <form id="brideForm">
-        <div class="section-title">البيانات الأساسية (عروس)</div>
-        <div class="grid">
-          <div>
-            <label for="b_govTag">#محافظة</label>
-            <input id="b_govTag" placeholder="مثال: الإسكندرية" required />
-          </div>
-          <div>
-            <label for="b_code">كود</label>
-            <input id="b_code" placeholder="يُترك للإدارة أو يُكتب الكود" />
-          </div>
-          <div>
-            <label for="b_age">السن</label>
-            <input id="b_age" type="number" min="18" max="80" required />
-          </div>
-          <div>
-            <label for="b_height">الطول</label>
-            <input id="b_height" placeholder="مثال: 165 سم" required />
-          </div>
-          <div>
-            <label for="b_weight">الوزن</label>
-            <input id="b_weight" required />
-          </div>
-          <div>
-            <label for="b_skin">لون البشره</label>
-            <input id="b_skin" required />
-          </div>
-          <div>
-            <label for="b_marital">الحالة الاجتماعيه</label>
-            <select id="b_marital" required>
-              <option value="">اختاري...</option>
-              <option>آنسة</option>
-              <option>مطلقة</option>
-              <option>أرملة</option>
-            </select>
-          </div>
-          <div>
-            <label for="b_children">هل يوجد اطفال</label>
-            <input id="b_children" required />
-          </div>
-          <div class="full">
-            <label for="b_kidsWish">الرغبه فى الانجاب</label>
-            <input id="b_kidsWish" required />
-          </div>
-        </div>
-
-        <div class="section-title">السكن والتعليم والأسرة</div>
-        <div class="grid">
-          <div class="full">
-            <label for="b_residence">المحافظة /محل السكن</label>
-            <input id="b_residence" required />
-          </div>
-          <div>
-            <label for="b_edu">المؤهل الدراسي</label>
-            <input id="b_edu" required />
-          </div>
-          <div>
-            <label for="b_job">الوظيفة</label>
-            <input id="b_job" required />
-          </div>
-          <div>
-            <label for="b_siblings">عدد الاخوه ومؤهلاتهم</label>
-            <input id="b_siblings" required />
-          </div>
-          <div>
-            <label for="b_parents">مؤهلات الوالدين</label>
-            <input id="b_parents" required />
-          </div>
-        </div>
-
-        <div class="section-title">الدين والصحة</div>
-        <div class="grid">
-          <div>
-            <label for="b_hijab">الحجاب / الهيئة</label>
-            <input id="b_hijab" required />
-          </div>
-          <div>
-            <label for="b_deen">مستوى التدين والحفاظ على الصلاه</label>
-            <input id="b_deen" required />
-          </div>
-          <div class="full">
-            <label for="b_health">هل تعانى من اى امراض او اعاقات</label>
-            <input id="b_health" required />
-          </div>
-        </div>
-
-        <div class="section-title">مواصفات الشريك والشروط</div>
-        <div class="grid">
-          <div>
-            <label for="b_workAfter">العمل بعد الزواج</label>
-            <input id="b_workAfter" required />
-          </div>
-          <div>
-            <label for="b_partnerAge">السن المطلوب للشريك</label>
-            <input id="b_partnerAge" required />
-          </div>
-          <div>
-            <label for="b_housing">نوع السكن المطلوب</label>
-            <input id="b_housing" required />
-          </div>
-          <div>
-            <label for="b_otherGovs">هل تقبلين الزواج من محافظات اخرى</label>
-            <input id="b_otherGovs" required />
-          </div>
-          <div>
-            <label for="b_divorcedWidowed">هل تقبلين بمطلق او ارمل</label>
-            <input id="b_divorcedWidowed" required />
-          </div>
-          <div>
-            <label for="b_partnerMarital">الحالة الاجتماعية المقبولة للشريك</label>
-            <input id="b_partnerMarital" required />
-          </div>
-          <div class="full">
-            <label>أهم 3 شروط في شريك الحياة</label>
-            <div class="grid">
-              <input id="b_c1" placeholder="1. الشرط الأول" required />
-              <input id="b_c2" placeholder="2. الشرط الثاني" required />
-              <input id="b_c3" class="full" placeholder="3. الشرط الثالث" required />
+    <!-- Hero -->
+    <section id="about" class="relative overflow-hidden py-12 sm:py-16 border-b border-cream-300">
+        <div class="absolute inset-0 islamic-pattern opacity-35 pointer-events-none"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/90 border border-gold-500/30 px-4 py-1.5 rounded-full shadow-sm mb-5">
+                <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
+                <span class="text-xs sm:text-sm font-bold text-brown-700">منصة جادة للتوفيق بين القلوب بالحلال</span>
             </div>
-          </div>
-        </div>
 
-        <div class="section-title">بيانات التواصل</div>
-        <div class="grid">
-          <div>
-            <label for="b_whatsapp">رقم الواتساب</label>
-            <input id="b_whatsapp" type="tel" required />
-          </div>
-          <div>
-            <label for="b_guardian">رقم ولي الأمر</label>
-            <input id="b_guardian" type="tel" required />
-          </div>
-        </div>
-
-        <div class="pay-box">
-          <strong>رسوم التسجيل (عروس):</strong> 50 جنيه — <strong>فودافون كاش:</strong> <code>01018743789</code>
-        </div>
-
-        <div class="btns">
-          <button type="submit" class="action btn-primary">توليد استمارة العروس</button>
-          <button type="button" class="action btn-secondary copy-btn">نسخ الاستمارة</button>
-          <button type="reset" class="action btn-secondary">مسح الحقول</button>
-        </div>
-      </form>
-
-      <!-- استمارة عريس -->
-      <form id="groomForm" class="hidden">
-        <div class="section-title">البيانات الأساسية (عريس)</div>
-        <div class="grid">
-          <div>
-            <label for="g_gov">#محافظة</label>
-            <input id="g_gov" placeholder="مثال: الإسكندرية" required />
-          </div>
-          <div>
-            <label for="g_code">كود</label>
-            <input id="g_code" placeholder="يُترك للإدارة أو يُكتب الكود" />
-          </div>
-          <div class="full">
-            <label for="g_name">الاسم الثلاثي (للإدارة فقط)</label>
-            <input id="g_name" required />
-          </div>
-          <div>
-            <label for="g_age">السن</label>
-            <input id="g_age" type="number" min="18" max="85" required />
-          </div>
-          <div>
-            <label for="g_height">الطول</label>
-            <input id="g_height" required />
-          </div>
-          <div>
-            <label for="g_weight">الوزن</label>
-            <input id="g_weight" required />
-          </div>
-          <div>
-            <label for="g_skin">لون البشره</label>
-            <input id="g_skin" required />
-          </div>
-          <div>
-            <label for="g_marital">الحاله الاجتماعيه</label>
-            <select id="g_marital" required>
-              <option value="">اختر...</option>
-              <option>أعزب</option>
-              <option>مطلق</option>
-              <option>أرمل</option>
-              <option>متزوج (يرغب في التعدد)</option>
-            </select>
-          </div>
-          <div>
-            <label for="g_children">هل يوجد اطفال</label>
-            <input id="g_children" required />
-          </div>
-        </div>
-
-        <div class="section-title">السكن والتعليم والأسرة</div>
-        <div class="grid">
-          <div>
-            <label for="g_residence">المحافظة / السكن</label>
-            <input id="g_residence" required />
-          </div>
-          <div>
-            <label for="g_edu">المؤهل الدراسي</label>
-            <input id="g_edu" required />
-          </div>
-          <div>
-            <label for="g_job">الوظيفة</label>
-            <input id="g_job" required />
-          </div>
-          <div>
-            <label for="g_siblings">عدد الإخوه ومؤهلاتهم</label>
-            <input id="g_siblings" required />
-          </div>
-          <div class="full">
-            <label for="g_parents">مؤهل الوالدين</label>
-            <input id="g_parents" required />
-          </div>
-        </div>
-
-        <div class="section-title">الإنجاب والصحة والسكن والدين</div>
-        <div class="grid">
-          <div>
-            <label for="g_kids">هل ترغب فى إلانجاب</label>
-            <input id="g_kids" required />
-          </div>
-          <div>
-            <label for="g_health">هل تعانى من اى امراض او اعاقات</label>
-            <input id="g_health" required />
-          </div>
-          <div>
-            <label for="g_housing">موقف السكن (مستقل، بيت عيله، ايجار، تمليك)</label>
-            <input id="g_housing" required />
-          </div>
-          <div>
-            <label for="g_smoking">التدخين</label>
-            <input id="g_smoking" required />
-          </div>
-          <div class="full">
-            <label for="g_deen">مستوى التدين والمحافظه على الصلاه</label>
-            <input id="g_deen" required />
-          </div>
-        </div>
-
-        <div class="section-title">مواصفات الشريكة والشروط</div>
-        <div class="grid">
-          <div>
-            <label for="g_wifeAge">السن المطلوب للشريكة</label>
-            <input id="g_wifeAge" required />
-          </div>
-          <div>
-            <label for="g_hijab">طبيعة الحجاب المطلوبة</label>
-            <input id="g_hijab" required />
-          </div>
-          <div>
-            <label for="g_wifeEdu">المؤهل المطلوب</label>
-            <input id="g_wifeEdu" required />
-          </div>
-          <div>
-            <label for="g_wifeGovs">المحافظات المطلوبه للعروس</label>
-            <input id="g_wifeGovs" required />
-          </div>
-          <div class="full">
-            <label for="g_divorcedWidowed">هل تقبل بمطلقه او ارمله</label>
-            <input id="g_divorcedWidowed" required />
-          </div>
-          <div class="full">
-            <label>أهم 3 شروط في شريكة الحياة</label>
-            <div class="grid">
-              <input id="g_c1" placeholder="1. الشرط الأول" required />
-              <input id="g_c2" placeholder="2. الشرط الثاني" required />
-              <input id="g_c3" class="full" placeholder="3. الشرط الثالث" required />
+            <div class="bg-white/95 border-2 border-gold-500/40 rounded-3xl p-5 sm:p-7 max-w-3xl mx-auto shadow-md mb-6">
+                <p class="font-quran text-2xl sm:text-4xl font-bold text-brown-800 leading-relaxed">
+                    ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا﴾
+                </p>
             </div>
-          </div>
-        </div>
 
-        <div class="section-title">بيانات التواصل</div>
-        <div class="grid">
-          <div class="full">
-            <label for="g_whatsapp">رقم الواتساب</label>
-            <input id="g_whatsapp" type="tel" required />
-          </div>
-        </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-brown-900 mb-3">
+                مبادرة <span class="text-gold-600">تآلُف</span> للزواج الشرعي
+            </h2>
+            <p class="text-base text-brown-700 max-w-2xl mx-auto mb-7">
+                نسعى للتوفيق بين القلوب بالحلال، بضوابط شرعية، وبأعلى درجات الخصوصية والسرية وتحت إشراف الأهل.
+            </p>
 
-        <div class="pay-box">
-          <strong>رسوم التسجيل (عريس):</strong> 100 جنيه — <strong>فودافون كاش:</strong> <code>01018743789</code>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl p-4 border border-cream-300 shadow-sm">
+                    <i class="fa-solid fa-shield-halved text-rose-500 text-xl mb-2"></i>
+                    <h3 class="font-bold text-brown-800 text-sm">خصوصية وأمان تام</h3>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-cream-300 shadow-sm">
+                    <i class="fa-solid fa-scale-balanced text-gold-600 text-xl mb-2"></i>
+                    <h3 class="font-bold text-brown-800 text-sm">ضوابط شرعية وأهلية</h3>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-cream-300 shadow-sm">
+                    <i class="fa-solid fa-seedling text-emerald-700 text-xl mb-2"></i>
+                    <h3 class="font-bold text-brown-800 text-sm">فرصة لبناء أسرة مستقرة</h3>
+                </div>
+            </div>
         </div>
-
-        <div class="btns">
-          <button type="submit" class="action btn-primary">توليد استمارة العريس</button>
-          <button type="button" class="action btn-secondary copy-btn">نسخ الاستمارة</button>
-          <button type="reset" class="action btn-secondary">مسح الحقول</button>
-        </div>
-      </form>
-
-      <div id="status" class="status"></div>
     </section>
 
-    <section class="card">
-      <div class="section-title">معاينة الاستمارة الجاهزة للنسخ</div>
-      <div id="preview" class="preview">اختاري استمارة عروس أو عريس، املئي البيانات، واضغطي «توليد» ليظهر النص هنا.</div>
+    <!-- Fees -->
+    <section id="fees" class="py-12 border-b border-cream-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-3xl border-2 border-gold-500/40 shadow-lg overflow-hidden">
+                <div class="brown-gradient text-cream-50 p-5 text-center">
+                    <h2 class="font-quran text-2xl sm:text-3xl font-bold">رسوم الجدية والاشتراك</h2>
+                    <p class="text-cream-200 text-sm mt-1">فودافون كاش: <strong class="text-gold-400" dir="ltr">01018743789</strong></p>
+                </div>
+                <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+                    <div class="bg-cream-100 rounded-2xl p-4 border border-cream-300">
+                        <p class="font-bold text-brown-800">اشتراك الرجال (عريس)</p>
+                        <p class="text-3xl font-extrabold text-brown-900 mt-1">100 <span class="text-sm text-gold-600">جنيه</span></p>
+                    </div>
+                    <div class="bg-rose-100/60 rounded-2xl p-4 border border-rose-400/30">
+                        <p class="font-bold text-brown-800">اشتراك النساء (عروس)</p>
+                        <p class="text-3xl font-extrabold text-brown-900 mt-1">50 <span class="text-sm text-rose-500">جنيه</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
-  </div>
 
-  <script>
-    const tabBride = document.getElementById("tabBride");
-    const tabGroom = document.getElementById("tabGroom");
-    const brideForm = document.getElementById("brideForm");
-    const groomForm = document.getElementById("groomForm");
-    const preview = document.getElementById("preview");
-    const statusEl = document.getElementById("status");
+    <!-- Registration Forms -->
+    <section id="register" class="py-14">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-white rounded-3xl border border-cream-300 shadow-xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="font-quran text-2xl sm:text-3xl font-bold text-brown-900">استمارة التسجيل</h2>
+                        <p class="text-sm text-brown-600">يتم توليد الكود تلقائياً بالتدريج من بعد 490.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 bg-cream-100 p-1.5 rounded-2xl border border-cream-300">
+                        <button type="button" id="tabBride" class="tab-btn px-4 py-2.5 rounded-xl font-bold text-sm brown-gradient text-white">استمارة عروس</button>
+                        <button type="button" id="tabGroom" class="tab-btn px-4 py-2.5 rounded-xl font-bold text-sm text-brown-800 hover:bg-cream-200">استمارة عريس</button>
+                    </div>
+                </div>
 
-    let activeType = "bride";
-    const v = (id) => document.getElementById(id).value.trim() || "—";
+                <!-- استمارة عروس -->
+                <form id="brideForm" novalidate class="space-y-6">
+                    <h3 class="font-bold text-brown-800 border-r-4 border-gold-500 pr-3">البيانات الأساسية (عروس)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1">#محافظة</label>
+                            <input id="b_govTag" placeholder="مثال: الإسكندرية" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">كود (تلقائي من بعد 490)</label>
+                            <div class="flex gap-2">
+                                <input id="b_code" readonly class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-200 font-bold">
+                                <button type="button" class="next-code-btn px-3 py-2 rounded-xl bg-cream-200 border border-cream-300 text-xs font-bold shrink-0" data-type="bride">التالي</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">السن</label>
+                            <input id="b_age" type="number" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">الطول</label>
+                            <input id="b_height" placeholder="مثال: 165 سم" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">الوزن</label>
+                            <input id="b_weight" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">لون البشره</label>
+                            <input id="b_skin" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">الحالة الاجتماعيه</label>
+                            <select id="b_marital" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                                <option value="">اختاري...</option>
+                                <option>آنسة</option>
+                                <option>مطلقة</option>
+                                <option>أرملة</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">هل يوجد اطفال</label>
+                            <input id="b_children" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-1">الرغبه فى الانجاب</label>
+                            <input id="b_kidsWish" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                    </div>
 
-    function showStatus(msg) {
-      statusEl.textContent = msg;
-      statusEl.classList.add("show");
-    }
+                    <h3 class="font-bold text-brown-800 border-r-4 border-gold-500 pr-3">السكن والتعليم والأسرة</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-1">المحافظة /محل السكن</label>
+                            <input id="b_residence" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">المؤهل الدراسي</label>
+                            <input id="b_edu" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">الوظيفة</label>
+                            <input id="b_job" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">عدد الاخوه ومؤهلاتهم</label>
+                            <input id="b_siblings" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">مؤهلات الوالدين</label>
+                            <input id="b_parents" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                    </div>
 
-    function switchTab(type) {
-      activeType = type;
-      const isBride = type === "bride";
-      brideForm.classList.toggle("hidd
+                    <h3 class="font-bold text-brown-800 border-r-4 border-gold-500 pr-3">الدين والصحة</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-1">الحجاب / الهيئة</label>
+                            <input id="b_hijab" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-1">مستوى التدين والحفاظ على الصلاه</label>
+                            <input id="b_deen" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-1">هل تعانى من اى امراض او اعاقات</label>
+                            <input id="b_health" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                    </div>
+
+                    <h3 class="font-bold text-brown-800 border-r-4 border-gold-500 pr-3">مواصفات الشريك والشروط</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-bold mb-1">العمل بعد الزواج</label><input id="b_workAfter" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50"></div>
+                        <div><label class="block text-sm font-bold mb-1">السن المطلوب للشريك</label><input id="b_partnerAge" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50"></div>
+                        <div><label class="block text-sm font-bold mb-1">نوع السكن المطلوب</label><input id="b_housing" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50"></div>
+                        <div><label class="block text-sm font-bold mb-1">هل تقبلين الزواج من محافظات اخرى</label><input id="b_otherGovs" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50"></div>
+                        <div><label class="block text-sm font-bold mb-1">هل تقبلين بمطلق او ارمل</label><input id="b_divorcedWidowed" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50"></div>
+                        <div><label class="block text-sm font-bold mb-1">الحالة الاجتماعية المقبولة للشريك</label><input id="b_partnerMarital" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50"></div>
+                        <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input id="b_c1" placeholder="1. الشرط الأول" class="px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                            <input id="b_c2" placeholder="2. الشرط الثاني" class="px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                            <input id="b_c3" placeholder="3. الشرط الثالث" class="px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50">
+                        </div>
+                    </div>
+
+                    <h3 class="font-bold text-brown-800 border-r-4 border-gold-500 pr-3">التواصل وسكرين التحويل (50 جنيه)</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div><label class="block text-sm font-bold mb-1">رقم الواتساب</label><input id="b_whatsapp" type="tel" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50"></div>
+                        <div><label class="block text-sm font-bold mb-1">رقم ولي الأمر</label><input id="b_guardian" type="tel" class="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50"></div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold mb-1">إرفاق سكرين تحويل فودافون كاش</label>
+                            <input id="b_receipt" data-target="b" type="file" accept="image/*" class="receipt-input w-full px-3 py-2 rounded-xl border border-cream-300 bg-cream-50">
+                            <div id="b_receiptPreview" class="hidden mt-3 items-center gap-3 bg-cream-100 p-3 rounded-2xl border border-cream-300">
+                                <img class="w-16 h-16 object-cover rounded-xl border border-gold-500" alt="إيصال التحويل">
+                                <span class="receipt-name text-sm font-semibold"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                
