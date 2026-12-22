@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مبادرة تآلف للزواج الشرعي | استمارة التسجيل</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
+          colors: {
+            ivory: '#FBF7F0',
+            cream: '#F4ECE1',
+            sage: {
+              DEFAULT: '#5F7A68',
+              dark: '#445C4C',
+              light: '#E7EFE9',
+            },
+            rose: {
+              dusty: '#B76E79',
+              dark: '#8E4F59',
+              light: '#F7EAEC',
+            },
+            gold: {
+              DEFAULT: '#C29B52',
+              dark: '#9B7632',
+              light: '#F6EFE0',
+            },
+            ink: '#2D2724',
+            muted: '#6E625B',
+          },
+          boxShadow: {
+            soft: '0 12px 35px -10px rgba(77, 58, 46, 0.12)',
+            card: '0 6px 24px -6px rgba(95, 122, 104, 0.10)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FBF7F0;
+      color: #2D2724;
+      font-family: 'Cairo', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(194, 155, 82, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(183, 110, 121, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(95, 122, 104, 0.08) 0%, transparent 45%);
+    }
+
+    .islamic-border {
+      border: 1px solid rgba(194, 155, 82, 0.35);
+    }
+
+    .toast-enter {
+      animation: toastIn 0.25s ease-out forwards;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold/25 selection:text-ink">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div id="toast-inner" class="toast-enter flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-ink text-ivory text-sm font-semibold shadow-xl border border-gold/40">
+      <span id="toast-icon">✓</span>
+      <span id="toast-text">تم النسخ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-ivory/90 border-b border-gold/25">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-gold-light via-ivory to-rose-light border-2 border-gold flex items-center justify-center shrink-0 shadow-sm">
+          <!-- Inline SVG Emblem -->
+          <svg class="w-6 h-6 text-rose-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M12 21s-7-4.35-9.33-8.28C.8 9.58 2.66 5.5 6.4 5.5c2.1 0 3.45 1.1 4.1 2.15.65-1.05 2-2.15 4.1-2.15 3.74 0 5.6 4.08 3.73 7.22C19 16.65 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-extrabold text-ink truncate">مبادرة تآلف للزواج الشرعي</h1>
+          <p class="text-xs text-muted truncate">توفيق القلوب بالحلال وفق ضوابط شرعية وخصوصية تامة</p>
+        </div>
+      </div>
+
+      <a
+        href="https://www.facebook.com/share/14zf7YcWhFi/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sage text-ivory text-xs sm:text-sm font-bold hover:bg-sage-dark transition shadow-sm shrink-0"
+      >
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M22 12a10 10 0 1 0-11.56 9.88v-7H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.88h-2.34v7A10 10 0 0 0 22 12z"/>
+        </svg>
+        <span>صفحة المبادرة</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-cream via-ivory to-rose-light/60 islamic-border shadow-soft p-6 sm:p-10 text-center">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-light border border-gold/40 text-gold-dark text-xs sm:text-sm font-bold">
+          <span>✦</span>
+          <span>منصة جادة للتعارف الشرعي والزواج المستقر</span>
+          <span>✦</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight">
+          مبادرة <span class="text-rose-dark">تآلف</span> للزواج الشرعي
+        </h2>
+
+        <p class="font-serif text-2xl sm:text-3xl text-sage-dark leading-relaxed">
+          «ومن آياته أن خلق لكم من أنفسكم أزواجًا لتسكنوا إليها»
+        </p>
+
+        <p class="text-sm sm:text-base text-muted max-w-2xl mx-auto leading-relaxed">
+          نسعى للتوفيق بين القلوب بالحلال بجدية واحترام، مع حفظ كامل لبيانات المتقدمين وخصوصيتهم. بعد إتمام التسجيل سيظهر لك كود تسلسلي واستمارة منسقة لنسخها وإرسالها مباشرة إلى رسائل الصفحة.
+        </p>
+
+        <!-- Trust Badges -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <div class="flex items-center justify-center gap-2.5 p-3 rounded-2xl bg-ivory/90 border border-sage/25 text-sage-dark text-xs sm:text-sm font-bold">
+            <span>🛡️</span>
+            <span>خصوصية وأمان تام</span>
+          </div>
+          <div class="flex items-center justify-center gap-2.5 p-3 rounded-2xl bg-ivory/90 border border-gold/30 text-gold-dark text-xs sm:text-sm font-bold">
+            <span>💍</span>
+            <span>ضوابط شرعية وجدية</span>
+          </div>
+          <div class="flex items-center justify-center gap-2.5 p-3 rounded-2xl bg-ivory/90 border border-rose-dusty/30 text-rose-dark text-xs sm:text-sm font-bold">
+            <span>🌱</span>
+            <span>فرصة لبناء أسرة مستقرة</span>
+          </div>
+        </div>
+
+        <!-- Primary Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a
+            href="#registration-section"
+            class="px-6 py-3 rounded-2xl bg-rose-dark text-ivory font-bold text-sm sm:text-base hover:bg-rose-dusty transition shadow-md"
+          >
+            ابدأ التسجيل الآن
+          </a>
+          <a
+            href="https://www.facebook.com/share/14zf7YcWhFi/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-6 py-3 rounded-2xl bg-ivory text-ink border border-gold/50 font-bold text-sm sm:text-base hover:bg-gold-light/60 transition"
+          >
+            التواصل عبر فيسبوك
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vodafone Cash Payment Box -->
+    <section class="rounded-3xl bg-ivory islamic-border shadow-card p-5 sm:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-rose-light text-rose-dark text-xs font-extrabold">
+            <span>💳</span>
+            <span>رسوم التسجيل والتحويل البنكي / المحفظة</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-ink">
+            الدفع عبر فودافون كاش (Vodafone Cash)
+          </h3>
+          <p class="text-sm text-muted leading-relaxed">
+            يرجى تحويل رسوم التسجيل أولاً قبل إرسال الاستمارة، والاحتفاظ بإيصال أو رقم المحفظة المحول منها لتأكيد الجدية عند المراجعة.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 pt-1 text-xs sm:text-sm font-bold">
+            <span class="px-3.5 py-1.5 rounded-xl bg-sage-light text-sage-dark border border-sage/30">
+              تسجيل الرجال: 100 جنيه مصري
+            </span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-rose-light text-rose-dark border border-rose-dusty/30">
+              تسجيل النساء: 50 جنيه مصري
+            </span>
+          </div>
+        </div>
+
+        <div class="bg-cream rounded-2xl border border-gold/40 p-4 sm:p-5 flex flex-col sm:flex-row lg:flex-col items-center justify-between gap-3 shrink-0 min-w-[260px]">
+          <div class="text-center">
+            <span class="block text-xs text-muted font-semibold">رقم فودافون كاش</span>
+            <span id="vf-number" class="text-2xl sm:text-3xl font-extrabold tracking-wider text-ink select-all" dir="ltr">
+              01018743789
+            </span>
+          </div>
+          <button
+            type="button"
+            id="copy-vf-btn"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold-dark text-ivory text-sm font-bold hover:bg-gold transition shadow-sm cursor-pointer"
+          >
+            <span>📋</span>
+            <span>نسخ رقم المحفظة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="registration-section" class="rounded-3xl bg-ivory islamic-border shadow-soft overflow-hidden">
+      <!-- Tabs Header -->
+      <div class="p-4 sm:p-6 bg-cream/70 border-b border-gold/25">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-ink">استمارة التسجيل</h3>
+            <p class="text-xs sm:text-sm text-muted">اختر الفئة المناسبة لإظهار الحقول المخصصة والرسوم</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ivory border border-gold/40 text-xs sm:text-sm font-bold text-ink">
+            <span>الكود التسلسلي القادم:</span>
+            <span id="next-code-preview" class="text-rose-dark font-extrabold">#492</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="tablist">
+          <button
+            type="button"
+            id="tab-male"
+            role="tab"
+            aria-selected="true"
+            class="tab-btn flex items-center justify-between p-4 rounded-2xl border-2 border-sage bg-sage text-ivory font-bold transition shadow-sm cursor-pointer"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🤵</span>
+              <div class="text-right">
+                <div class="text-base font-extrabold">تسجيل الرجال</div>
+                <div class="text-xs text-sage-light">بيانات الشريك والسكن والدخل</div>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-ivory/20 text-ivory text-xs sm:text-sm font-extrabold">
+              100 جنيه
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="tab-female"
+            role="tab"
+            aria-selected="false"
+            class="tab-btn flex items-center justify-between p-4 rounded-2xl border-2 border-gold/30 bg-ivory text-ink font-bold transition hover:border-rose-dusty cursor-pointer"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🧕</span>
+              <div class="text-right">
+                <div class="text-base font-extrabold">تسجيل النساء</div>
+                <div class="text-xs text-muted">بيانات الشريكة والحجاب وولي الأمر</div>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-rose-light text-rose-dark text-xs sm:text-sm font-extrabold">
+              50 جنيه
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="registration-form" class="p-5 sm:p-8 space-y-8" novalidate>
+        <!-- Active Fee Banner -->
+        <div id="fee-banner" class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-sage-light/80 border border-sage/30 text-sage-dark text-sm font-bold">
+          <div class="flex items-center gap-2">
+            <span>✅</span>
+            <span id="fee-banner-text">أنت تقوم الآن بتعبئة استمارة الرجال — رسوم التسجيل المطلوبة: 100 جنيه مصري على فودافون كاش 01018743789</span>
+          </div>
+        </div>
+
+        <!-- Common Fields -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2 border-b border-gold/25 pb-2">
+            <span class="text-lg">📝</span>
+            <h4 class="text-lg font-extrabold text-ink">البيانات الأساسية المشتركة</h4>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- الاسم -->
+            <div class="sm:col-span-2 lg:col-span-1">
+              <label for="fullName" class="block text-sm font-bold text-ink mb-1.5">الاسم *</label>
+              <input type="text" id="fullName" name="fullName" required placeholder="الاسم الثلاثي أو الثنائي" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+
+            <!-- السن -->
+            <div>
+              <label for="age" class="block text-sm font-bold text-ink mb-1.5">السن *</label>
+              <input type="number" id="age" name="age" min="18" max="80" required placeholder="مثال: 28" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+
+            <!-- الطول -->
+            <div>
+              <label for="height" class="block text-sm font-bold text-ink mb-1.5">الطول *</label>
+              <input type="text" id="height" name="height" required placeholder="مثال: 178 سم" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+
+            <!-- الوزن -->
+            <div>
+              <label for="weight" class="block text-sm font-bold text-ink mb-1.5">الوزن *</label>
+              <input type="text" id="weight" name="weight" required placeholder="مثال: 75 كجم" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+
+            <!-- المحافظة -->
+            <div>
+              <label for="governorate" class="block text-sm font-bold text-ink mb-1.5">المحافظة *</label>
+              <select id="governorate" name="governorate" required class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage">
+                <option value="">اختر المحافظة</option>
+                <option>القاهرة</option>
+                <option>الجيزة</option>
+                <option>الإسكندرية</option>
+                <option>الدقهلية</option>
+                <option>الشرقية</option>
+                <option>القليوبية</option>
+                <option>الغربية</option>
+                <option>المنوفية</option>
+                <option>البحيرة</option>
+                <option>كفر الشيخ</option>
+                <option>دمياط</option>
+                <option>بورسعيد</option>
+                <option>الإسماعيلية</option>
+                <option>السويس</option>
+                <option>الفيوم</option>
+                <option>بني سويف</option>
+                <option>المنيا</option>
+                <option>أسيوط</option>
+                <option>سوهاج</option>
+                <option>قنا</option>
+                <option>الأقصر</option>
+                <option>أسوان</option>
+                <option>البحر الأحمر</option>
+                <option>الوادي الجديد</option>
+                <option>مطروح</option>
+                <option>شمال سيناء</option>
+                <option>جنوب سيناء</option>
+                <option>خارج مصر</option>
+              </select>
+            </div>
+
+            <!-- لون البشرة -->
+            <div>
+              <label for="skinTone" class="block text-sm font-bold text-ink mb-1.5">لون البشرة *</label>
+              <select id="skinTone" name="skinTone" required class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage">
+                <option value="">اختر لون البشرة</option>
+                <option>فاتح / أبيض</option>
+                <option>قمحي فاتح</option>
+                <option>قمحي</option>
+                <option>أسمر</option>
+              </select>
+            </div>
+
+            <!-- الحالة الاجتماعية -->
+            <div>
+              <label for="maritalStatus" class="block text-sm font-bold text-ink mb-1.5">الحالة الاجتماعية *</label>
+              <select id="maritalStatus" name="maritalStatus" required class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage">
+                <option value="">اختر الحالة الاجتماعية</option>
+                <option value="أعزب / آنسة">أعزب / آنسة</option>
+                <option value="منفصل / مطلق">منفصل / مطلق</option>
+                <option value="أرمل / أرملة">أرمل / أرملة</option>
+                <option value="متزوج (يرغب في التعدد)">متزوج (يرغب في التعدد)</option>
+              </select>
+            </div>
+
+            <!-- المؤهل -->
+            <div>
+              <label for="qualification" class="block text-sm font-bold text-ink mb-1.5">المؤهل *</label>
+              <input type="text" id="qualification" name="qualification" required placeholder="مثال: بكالوريوس تجارة / دبلوم" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+
+            <!-- الوظيفة -->
+            <div>
+              <label for="job" class="block text-sm font-bold text-ink mb-1.5">الوظيفة *</label>
+              <input type="text" id="job" name="job" required placeholder="مثال: محاسب / مهندس / معلمة" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+
+            <!-- عمل الوالدين -->
+            <div>
+              <label for="parentsJob" class="block text-sm font-bold text-ink mb-1.5">عمل الوالدين *</label>
+              <input type="text" id="parentsJob" name="parentsJob" required placeholder="مثال: الأب بالمعاش، الأم ربة منزل" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+
+            <!-- مستوى الالتزام والتدين -->
+            <div>
+              <label for="religiosity" class="block text-sm font-bold text-ink mb-1.5">مستوى الالتزام والتدين *</label>
+              <select id="religiosity" name="religiosity" required class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage">
+                <option value="">اختر المستوى</option>
+                <option>ملتزم بفضل الله</option>
+                <option>متوسط الالتزام ويسعى للأفضل</option>
+                <option>محافظ على الفرائض</option>
+              </select>
+            </div>
+
+            <!-- الحالة الاجتماعية المقبولة للشريك -->
+            <div>
+              <label for="desiredMaritalStatus" class="block text-sm font-bold text-ink mb-1.5">الحالة الاجتماعية المقبولة للشريك *</label>
+              <input type="text" id="desiredMaritalStatus" name="desiredMaritalStatus" required placeholder="مثال: آنسة أو منفصلة / أعزب" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+
+            <!-- السن المناسب -->
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label for="desiredAge" class="block text-sm font-bold text-ink mb-1.5">السن المناسب للشريك *</label>
+              <input type="text" id="desiredAge" name="desiredAge" required placeholder="مثال: من 23 إلى 28 سنة" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Male Specific Fields -->
+        <div id="male-fields" class="space-y-4">
+          <div class="flex items-center gap-2 border-b border-sage/30 pb-2">
+            <span class="text-lg">🤵</span>
+            <h4 class="text-lg font-extrabold text-sage-dark">بيانات إضافية خاصة بالرجال</h4>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- نوع السكن -->
+            <div>
+              <label for="housingType" class="block text-sm font-bold text-ink mb-1.5">نوع السكن *</label>
+              <select id="housingType" name="housingType" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage">
+                <option value="">اختر نوع السكن</option>
+                <option>تمليك مستقل</option>
+                <option>إيجار جديد / قانون جديد</option>
+                <option>سكن عائلي مستقل</option>
+                <option>جاري التجهيز</option>
+              </select>
+            </div>
+
+            <!-- ملتحي أم لا -->
+            <div>
+              <label for="beardStatus" class="block text-sm font-bold text-ink mb-1.5">ملتحي أم لا *</label>
+              <select id="beardStatus" name="beardStatus" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage">
+                <option value="">اختر</option>
+                <option>ملتحي</option>
+                <option>غير ملتحي (لحية خفيفة / مهذبة)</option>
+                <option>غير ملتحي</option>
+              </select>
+            </div>
+
+            <!-- مستوى الدخل -->
+            <div>
+              <label for="incomeLevel" class="block text-sm font-bold text-ink mb-1.5">مستوى الدخل *</label>
+              <select id="incomeLevel" name="incomeLevel" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage">
+                <option value="">اختر مستوى الدخل</option>
+                <option>عادي</option>
+                <option>متوسط</option>
+                <option>ميسور</option>
+              </select>
+            </div>
+
+            <!-- هل يوجد أطفال -->
+            <div>
+              <label for="hasChildren" class="block text-sm font-bold text-ink mb-1.5">هل يوجد أطفال (للمنفصل أو المتزوج)؟</label>
+              <select id="hasChildren" name="hasChildren" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage">
+                <option value="لا ينطبق (أعزب)">لا ينطبق (أعزب)</option>
+                <option value="لا يوجد أطفال">لا يوجد أطفال</option>
+                <option value="نعم، يوجد أطفال معي">نعم، يوجد أطفال معي</option>
+                <option value="نعم، يوجد أطفال مع والدتهم">نعم، يوجد أطفال مع والدتهم</option>
+              </select>
+            </div>
+
+            <!-- رقم للتواصل -->
+            <div class="sm:col-span-2">
+              <label for="contactPhone" class="block text-sm font-bold text-ink mb-1.5">رقم للتواصل *</label>
+              <input type="tel" id="contactPhone" name="contactPhone" placeholder="01xxxxxxxxx" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-sage" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Female Specific Fields -->
+        <div id="female-fields" class="space-y-4 hidden">
+          <div class="flex items-center gap-2 border-b border-rose-dusty/35 pb-2">
+            <span class="text-lg">🧕</span>
+            <h4 class="text-lg font-extrabold text-rose-dark">بيانات إضافية خاصة بالنساء</h4>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- نوع الحجاب -->
+            <div>
+              <label for="hijabType" class="block text-sm font-bold text-ink mb-1.5">نوع الحجاب *</label>
+              <select id="hijabType" name="hijabType" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-rose-dusty">
+                <option value="">اختر نوع الحجاب</option>
+                <option>منتقبة</option>
+                <option>خمار</option>
+                <option>حجاب شرعي واسع</option>
+                <option>طرحة / حجاب عادي</option>
+              </select>
+            </div>
+
+            <!-- نية العمل بعد الزواج -->
+            <div>
+              <label for="workAfterMarriage" class="block text-sm font-bold text-ink mb-1.5">هل توجد نية للعمل بعد الزواج؟ *</label>
+              <select id="workAfterMarriage" name="workAfterMarriage" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-rose-dusty">
+                <option value="">اختر</option>
+                <option>نعم</option>
+                <option>لا</option>
+                <option>حسب الاتفاق مع الشريك</option>
+              </select>
+            </div>
+
+            <!-- رقم ولي الأمر -->
+            <div>
+              <label for="guardianPhone" class="block text-sm font-bold text-ink mb-1.5">رقم ولي الأمر *</label>
+              <input type="tel" id="guardianPhone" name="guardianPhone" placeholder="01xxxxxxxxx" class="form-input w-full rounded-xl border border-gold/40 bg-ivory px-4 py-2.5 text-sm focus:outline-none focus:border-rose-dusty" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Confirmation Box -->
+        <div class="rounded-2xl bg-gold-light/65 border border-gold/40 p-4 sm:p-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="senderWallet" class="block text-xs sm:text-sm font-bold text-ink mb-1">
+                رقم المحفظة المحول منها (اختياري للتوضيح)
+              </label>
+              <input type="tel" id="senderWallet" name="senderWallet" placeholder="مثال: 010xxxxxxxx" class="w-full rounded-xl border border-gold/40 bg-ivory px-3.5 py-2 text-sm focus:outline-none focus:border-gold-dark" />
+            </div>
+            <div class="flex items-end">
+              <label class="flex items-start gap-2.5 text-xs sm:text-sm font-bold text-ink cursor-pointer select-none">
+                <input type="checkbox" id="paymentConfirm" required class="mt-1 w-4 h-4 accent-sage rounded" />
+                <span>أقر بأنني قمت بتحويل رسوم التسجيل المستحقة على فودافون كاش (01018743789) وأتحمل صحة البيانات المدخلة.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Validation Message -->
+        <div id="form-error" class="hidden rounded-2xl bg-rose-light border border-rose-dusty text-rose-dark px-4 py-3 text-sm font-bold"></div>
+
+        <!-- Submit Button -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <button
+            type="submit"
+            id="submit-btn"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-sage text-ivory font-extrabold text-base hover:bg-sage-dark transition shadow-md cursor-pointer"
+          >
+            إصدار الاستمارة والكود التسلسلي
+          </button>
+
+          <button
+            type="button"
+            id="reset-code-btn"
+            class="text-xs text-muted hover:text-ink underline underline-offset-4 cursor-pointer"
+          >
+            إعادة ضبط عداد الأكواد (يبدأ من 492)
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Formatted Summary Output Section -->
+    <section id="summary-section" class="hidden rounded-3xl bg-ivory border-2 border-gold shadow-soft p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-gold/30 pb-4">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-light text-sage-dark text-xs font-extrabold mb-2">
+            <span>✓</span>
+            <span>تم إصدار الاستمارة بنجاح</span>
+          </span>
+          <h3 class="text-2xl font-extrabold text-ink">
+            الاستمارة المنسقة — <span id="summary-code-badge" class="text-rose-dark">كود #492</span>
+          </h3>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <button
+            type="button"
+            id="copy-summary-btn"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-dark text-ivory text-sm font-bold hover:bg-gold transition shadow-sm cursor-pointer"
+          >
+            <span>📋</span>
+            <span>نسخ الاستمارة</span>
+          </button>
+
+          <a
+            href="https://www.facebook.com/share/14zf7YcWhFi/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sage text-ivory text-sm font-bold hover:bg-sage-dark transition shadow-sm"
+          >
+            <span>💬</span>
+            <span>إرسال إلى رسائل الصفحة</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-cream border border-gold/35 p-4 text-xs sm:text-sm text-ink leading-relaxed">
+        <strong>خطوات الإرسال:</strong> اضغط على زر <strong>«نسخ الاستمارة»</strong> ثم اضغط على <strong>«إرسال إلى رسائل الصفحة»</strong> والصق النص المنسوخ في رسائل صفحة مبادرة تآلف للزواج الشرعي (ويُفضل إرفاق صورة إيصال التحويل إن وجد).
+      </div>
+
+      <pre
+        id="formatted-summary-text"
+        class="w-full rounded-2xl bg-[#FFFDF9] border border-gold/40 p-4 sm:p-6 text-sm leading-loose text-ink whitespace-pre-wrap font-sans select-all"
+      ></pre>
+
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <button
+          type="button"
+          id="edit-form-btn"
+          class="px-5 py-2.5 rounded-xl border border-gold/50 bg-ivory text-ink text-sm font-bold hover:bg-gold-light/60 transition cursor-pointer"
+        >
+          تعديل البيانات
+        </button>
+        <button
+          type="button"
+          id="new-registration-btn"
+          class="px-5 py-2.5 rounded-xl bg-rose-dark text-ivory text-sm font-bold hover:bg-rose-dusty transition cursor-pointer"
+        >
+          تسجيل شخص آخر
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-gold/25 bg-cream/70 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted">
+      <div>مبادرة تآلف للزواج الشرعي — فودافون كاش: <span class="font-bold text-ink" dir="ltr">01018743789</span></div>
+      <a
+        href="https://www.facebook.com/share/14zf7YcWhFi/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-bold text-sage-dark hover:underline"
+      >
+        صفحة المبادرة على فيسبوك
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const CODE_STORAGE_KEY = 'taalof_next_serial_code';
+      const START_CODE = 492;
+      const VF_NUMBER = '01018743789';
+      const FB_URL = 'https://www.facebook.com/share/14zf7YcWhFi/';
+
+      let currentGender = 'male'; // 'male' | 'female'
+
+      // DOM elements
+      const tabMale = document.getElementById('tab-male');
+      const tabFemale = document.getElementById('tab-female');
+      const maleFields = document.getElementById('male-fields');
+      const femaleFields = document.getElementById('female-fields');
+      const feeBanner = document.getElementById('fee-banner');
+      const feeBannerText = document.getElementById('fee-banner-text');
+      const nextCodePreview = document.getElementById('next-code-preview');
+      const form = document.getElementById('registration-form');
+      const formError = document.getElementById('form-error');
+      const summarySection = document.getElementById('summary-section');
+      const summaryCodeBadge = document.getElementById('summary-code-badge');
+      const formattedSummaryText = document.getElementById('formatted-summary-text');
+
+      // Toast helper
+      let toastTimeout;
+      function showToast(message, icon = '✓') {
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toast-text');
+        const toastIcon = document.getElementById('toast-icon');
+        toastText.textContent = message;
+        toastIcon.textContent = icon;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      // Clipboard helper (iframe safe)
+      function copyTextToClipboard(text, successMsg) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+          showToast(successMsg, '📋');
+        } catch (err) {
+          showToast('تعذر النسخ تلقائياً، يرجى النسخ يدوياً', '⚠️');
+        }
+      }
+
+      // Serial code management
+      function getNextSerialCode() {
+        try {
+          const saved = localStorage.getItem(CODE_STORAGE_KEY);
+          const parsed = parseInt(saved, 10);
+          if (!Number.isNaN(parsed) && parsed >= START_CODE) {
+            return parsed;
+          }
+          localStorage.setItem(CODE_STORAGE_KEY, String(START_CODE));
+          return START_CODE;
+        } catch (e) {
+          return START_CODE;
+        }
+      }
+
+      function incrementSerialCode(usedCode) {
+        try {
+          localStorage.setItem(CODE_STORAGE_KEY, String(usedCode + 1));
+        } catch (e) {}
+        updateNextCodePreview();
+      }
+
+      function updateNextCodePreview() {
+        nextCodePreview.textContent = `#${getNextSerialCode()}`;
+      }
+
+      // Switch gender tab
+      function setGenderTab(gender) {
+        currentGender = gender;
+        const isMale = gender === 'male';
+
+        tabMale.setAttribute('aria-selected', String(isMale));
+        tabFemale.setAttribute('aria-selected', String(!isMale));
+
+        if (isMale) {
+          tabMale.className = 'tab-btn flex items-center justify-between p-4 rounded-2xl border-2 border-sage bg-sage text-ivory font-bold transition shadow-sm cursor-pointer';
+          tabFemale.className = 'tab-btn flex items-center justify-between p-4 rounded-2xl border-2 border-gold/30 bg-ivory text-ink font-bold transition hover:border-rose-dusty cursor-pointer';
+          maleFields.classList.remove('hidden');
+          femaleFields.classList.add('hidden');
+
+          feeBanner.className = 'flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-sage-light/80 border border-sage/30 text-sage-dark text-sm font-bold';
+          feeBannerText.textContent = `أنت تقوم الآن بتعبئة استمارة الرجال — رسوم التسجيل المطلوبة: 100 جنيه مصري على فودافون كاش ${VF_NUMBER}`;
+        } else {
+          tabFemale.className = 'tab-btn flex items-center justify-between p-4 rounded-2xl border-2 border-rose-dark bg-rose-dark text-ivory font-bold transition shadow-sm cursor-pointer';
+          tabMale.className = 'tab-btn flex items-center justify-between p-4 rounded-2xl border-2 border-gold/30 bg-ivory text-ink font-bold transition hover:border-sage cursor-pointer';
+          femaleFields.classList.remove('hidden');
+          maleFields.classList.add('hidden');
+
+          feeBanner.className = 'flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-rose-light/80 border border-rose-dusty/35 text-rose-dark text-sm font-bold';
+          feeBannerText.textContent = `أنت تقوم الآن بتعبئة استمارة النساء — رسوم التسجيل المطلوبة: 50 جنيه مصري على فودافون كاش ${VF_NUMBER}`;
+        }
+
+        formError.classList.add('hidden');
+      }
+
+      // Copy Vodafone Cash number
+      document.getElementById('copy-vf-btn').addEventListener('click', () => {
+        copyTextToClipboard(VF_NUMBER, 'تم نسخ رقم فودافون كاش: 01018743789');
+      });
+
+      // Tabs events
+      tabMale.addEventListener('click', () => setGenderTab('male'));
+      tabFemale.addEventListener('click', () => setGenderTab('female'));
+
+      // Reset code counter
+      document.getElementById('reset-code-btn').addEventListener('click', () => {
+        try {
+          localStorage.setItem(CODE_STORAGE_KEY, String(START_CODE));
+        } catch (e) {}
+        updateNextCodePreview();
+        showToast('تمت إعادة ضبط العداد ليبدأ من كود #492', '🔄');
+      });
+
+      // Form validation & submission
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formError.classList.add('hidden');
+
+        const data = new FormData(form);
+        const val = (key) => (data.get(key) || '').toString().trim();
+
+        const commonRequired = [
+          ['fullName', 'الاسم'],
+          ['age', 'السن'],
+          ['height', 'الطول'],
+          ['weight', 'الوزن'],
+          ['governorate', 'المحافظة'],
+          ['skinTone', 'لون البشرة'],
+          ['maritalStatus', 'الحالة الاجتماعية'],
+          ['qualification', 'المؤهل'],
+          ['job', 'الوظيفة'],
+          ['parentsJob', 'عمل الوالدين'],
+          ['religiosity', 'مستوى الالتزام والتدين'],
+          ['desiredMaritalStatus', 'الحالة الاجتماعية المقبولة للشريك'],
+          ['desiredAge', 'السن المناسب'],
+        ];
+
+        for (const [key, label] of commonRequired) {
+          if (!val(key)) {
+            formError.textContent = `يرجى إدخال حقل: ${label}`;
+            formError.classList.remove('hidden');
+            document.getElementById(key)?.focus();
+            return;
+          }
+        }
+
+        if (currentGender === 'male') {
+          const maleRequired = [
+            ['housingType', 'نوع السكن'],
+            ['beardStatus', 'ملتحي أم لا'],
+            ['incomeLevel', 'مستوى الدخل'],
+            ['contactPhone', 'رقم للتواصل'],
+          ];
+          for (const [key, label] of maleRequired) {
+            if (!val(key)) {
+              formError.textContent = `يرجى إدخال حقل: ${label}`;
+              formError.classList.remove('hidden');
+              document.getElementById(key)?.focus();
+              return;
+            }
+          }
+        } else {
+          const femaleRequired = [
+            ['hijabType', 'نوع الحجاب'],
+            ['workAfterMarriage', 'نية العمل بعد الزواج'],
+            ['guardianPhone', 'رقم ولي الأمر'],
+          ];
+          for (const [key, label] of femaleRequired) {
+            if (!val(key)) {
+              formError.textContent = `يرجى إدخال حقل: ${label}`;
+              formError.classList.remove('hidden');
+              document.getElementById(key)?.focus();
+              return;
+            }
+          }
+        }
+
+        if (!document.getElementById('paymentConfirm').checked) {
+          formError.textContent = 'يرجى تأكيد إقرار تحويل رسوم التسجيل على فودافون كاش.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        const serialCode = getNextSerialCode();
+        const isMale = currentGender === 'male';
+        const categoryLabel = isMale ? 'رجال' : 'نساء';
+        const feeLabel = isMale ? '100 جنيه مصري' : '50 جنيه مصري';
+
+        const lines = [
+          `💍 مبادرة تآلف للزواج الشرعي`,
+          `🔖 كود التسجيل: #${serialCode}`,
+          `📌 الفئة: ${categoryLabel} | الرسوم: ${feeLabel}`,
+          `────────────────────`,
+          `• الاسم: ${val('fullName')}`,
+          `• السن: ${val('age')}`,
+          `• الطول: ${val('height')}`,
+          `• الوزن: ${val('weight')}`,
+          `• المحافظة: ${val('governorate')}`,
+          `• لون البشرة: ${val('skinTone')}`,
+          `• الحالة الاجتماعية: ${val('maritalStatus')}`,
+          `• المؤهل: ${val('qualification')}`,
+          `• الوظيفة: ${val('job')}`,
+          `• عمل الوالدين: ${val('parentsJob')}`,
+          `• مستوى الالتزام والتدين: ${val('religiosity')}`,
+        ];
+
+        if (isMale) {
+          lines.push(
+            `• نوع السكن: ${val('housingType')}`,
+            `• ملتحي أم لا: ${val('beardStatus')}`,
+            `• هل يوجد أطفال: ${val('hasChildren')}`,
+            `• مستوى الدخل: ${val('incomeLevel')}`,
+            `• رقم للتواصل: ${val('contactPhone')}`
+          );
+        } else {
+          lines.push(
+            `• نوع الحجاب: ${val('hijabType')}`,
+            `• نية العمل بعد الزواج: ${val('workAfterMarriage')}`,
+            `• رقم ولي الأمر: ${val('guardianPhone')}`
+          );
+        }
+
+        lines.push(
+          `────────────────────`,
+          `• الحالة الاجتماعية المقبولة للشريك: ${val('desiredMaritalStatus')}`,
+          `• السن المناسب: ${val('desiredAge')}`
+        );
+
+        const wallet = val('senderWallet');
+        if (wallet) {
+          lines.push(`• محفظة التحويل (فودافون كاش): ${wallet}`);
+        }
+
+        const summaryText = lines.join('\n');
+
+        summaryCodeBadge.textContent = `كود #${serialCode}`;
+        formattedSummaryText.textContent = summaryText;
+        summarySection.classList.remove('hidden');
+
+        incrementSerialCode(serialCode);
+        showToast(`تم إصدار الاستمارة بكود #${serialCode}`, '🎉');
+
+        summarySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Copy formatted summary
+      document.getElementById('copy-summary-btn').addEventListener('click', () => {
+        copyTextToClipboard(formattedSummaryText.textContent, 'تم نسخ الاستمارة المنسقة بنجاح');
+      });
+
+      // Edit data button
+      document.getElementById('edit-form-btn').addEventListener('click', () => {
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // New registration button
+      document.getElementById('new-registration-btn').addEventListener('click', () => {
+        form.reset();
+        summarySection.classList.add('hidden');
+        formError.classList.add('hidden');
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Initialize
+      updateNextCodePreview();
+      setGenderTab('male');
+    })();
+  </script>
+</body>
+</html>
